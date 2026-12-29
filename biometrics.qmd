@@ -6,10 +6,7 @@ author:
   email: adrian@tractumbio.com
   url: "https://tractumbio.com"
   affiliations:
-    - name: Tractum Bio
-      city: Canberra
-      country: Australia
-      url: "https://tractumbio.com"
+    - name: "Data & AI Consultant · Neuroscientist · Founder"
 date: today
 date-format: long
 ---
@@ -134,7 +131,7 @@ The diagonal is bright because every face matches itself. The only *other* brigh
 
 Those 512 numbers are a point in a 512-dimensional space, which is impossible to picture. But you can flatten it to a 2-D map that keeps the distances roughly honest. This one uses MDS, which lays the points out so the gaps on screen match the real distances between faces as closely as two dimensions allow. I've pulled out three cases in colour and greyed the rest:
 
-![A 2-D map of face-space. The two dots of each person sit almost on top of each other; everyone else is spread out.](talk/img/bio/bio-facemap.png)
+![A 2-D map of face-space. Each person's two dots blink, then the three comparisons colour in. The pairs sit almost on top of each other; everyone else is spread out.](talk/img/bio/bio-facemap.gif)
 
 Two things jump out. First, the coloured pairs. Each one is *two different photographs of one person*, and the two dots land almost on the same spot. Ask "who is the single closest face to Obama out of all sixteen others?" and the answer is *the other photo of Obama*. Same for Biden. Your nearest neighbour in face-space is yourself.
 

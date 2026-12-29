@@ -6,10 +6,7 @@ author:
   email: adrian@tractumbio.com
   url: "https://tractumbio.com"
   affiliations:
-    - name: Tractum Bio
-      city: Canberra
-      country: Australia
-      url: "https://tractumbio.com"
+    - name: "Data & AI Consultant · Neuroscientist · Founder"
 date: today
 date-format: long
 toc: false
