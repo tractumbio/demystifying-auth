@@ -29,6 +29,18 @@ body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--
 .schema{align-items:center;justify-content:flex-start;text-align:center;padding-top:calc(var(--u)*4.5)}
 .schema p.big{font-size:calc(var(--u)*4)}
 .schema svg{width:min(calc(var(--u)*76),90vw);height:auto;margin-top:calc(var(--u)*2.5)}
+.code{background:var(--ink);color:#e7ecf2;justify-content:center}
+.code .cap{font-size:calc(var(--u)*3);font-weight:600;color:var(--sun);margin-bottom:calc(var(--u)*2.5)}
+.code pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(var(--u)*1.95);line-height:1.5;background:#0c1626;border:1px solid #2c3b57;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.6);overflow:auto;max-width:100%;white-space:pre}
+.code pre .k{color:#ffc83d}.code pre .c{color:#7d8ba3}.code .foot{margin-top:calc(var(--u)*2.2);font-size:calc(var(--u)*2.2);color:#aab6c6}
+.pipe{align-items:stretch;justify-content:center;padding-top:calc(var(--u)*5)}
+.pipe ol{list-style:none;padding:0;margin-top:calc(var(--u)*1.6);counter-reset:s;display:flex;flex-direction:column;gap:calc(var(--u)*1.25)}
+.pipe li{counter-increment:s;display:flex;align-items:flex-start;gap:calc(var(--u)*2);font-size:calc(var(--u)*2.95);line-height:1.28}
+.pipe li>div{flex:1}
+.pipe li::before{content:counter(s);flex:none;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--ink);color:#fff;font-size:calc(var(--u)*2.3);font-weight:700;margin-top:.1em}
+.pipe li b{font-weight:700}.pipe li span{color:#5a6a85}
+.gate{background:#7a1020;color:#fff;align-items:center;text-align:center}
+.gate p.big{font-size:calc(var(--u)*5.2)}.gate .sub{margin-top:calc(var(--u)*3);font-size:calc(var(--u)*2.8);max-width:22em;line-height:1.45;color:#ffd0d6}
 .noq svg{margin-top:calc(var(--u)*6)}
 .schema .q{position:absolute;left:0;right:0;bottom:calc(var(--u)*5);font-size:calc(var(--u)*3.4);font-weight:700}
 .schema .q span{background:var(--sun);padding:.25em .7em;border-radius:.3em}
@@ -108,7 +120,29 @@ const slides = [
  {type:"schema", q:false, text:"But wifi is radio. Anyone nearby can listen.", art:svg(at_(130, 130, person("You")) + at_(240, 130, waves) + at_(400, 98, pass) + at_(640, 130, arrow) + at_(860, 130, router) + at_(495, 178, `<path d="M0 0v36" stroke-dasharray="1 17"/>`) + at_(495, 302, person("A stranger", "#ffc83d"), .8)),
   notes:"“So why not just send the password? Because wifi is radio. It goes through the wall and into the street. If you say the password out loud, everyone nearby has it.”"},
  {type:"principle", text:"Prove you know it, without saying it.",
-  notes:"“So that’s the problem. You have to prove you know the password, without ever saying it. How?” Pause. Let them think about it before you go on."}
+  notes:"“So that’s the problem. You have to prove you know the password, without ever saying it. How?” Pause. Let them think about it before you saying it.”"},
+
+ {type:"principle", text:"WPA2: mix, don’t send.", n:"",
+  notes:"Story one, the idea. “WPA2 is the answer most wifi has used since 2004. Here’s the trick.”"},
+ {type:"schema", q:false, text:"The router sends a random number. Each time.", art:svg(at_(120, 130, person("You")) + at_(430, 110, `<rect width="150" height="80" rx="10" fill="#ffc83d"/>${words(75, 54, 34, "739…")}`) + at_(360, 130, arrow + at_(0,0,"",1), 1) + at_(640, 130, arrow, 1) + at_(840, 130, router)),
+  notes:"“The router picks a fresh random number and sends it over. A different one every single time you connect.”"},
+ {type:"schema", q:false, text:"Both mix it with the password. Compare the result.", art:svg(at_(250, 60, `<rect width="500" height="120" rx="16" fill="#fff"/>${words(250, 58, 32, "password + random")}${words(250, 104, 30, "↓ one-way mix")}`) + at_(250, 240, `<rect width="500" height="70" rx="12" fill="#ffc83d"/>${words(250, 46, 30, "a4f9c0…  =  a4f9c0?")}`)),
+  notes:"“Both sides mix the password with that random number, the same way. They compare the results. Match? You know the password. But here’s the point: the password itself never crossed the air. Only the mixed result did, and it’s useless next time because next time the random number is different.”"},
+ {type:"code", cap:"The math, in three lines", code:'<span class="c"># turn the password into a key — deliberately slow (4096 rounds)</span>\nkey = pbkdf2_sha1(password, network_name, <span class="k">4096</span>)\n\n<span class="c"># mix the key with both random numbers, then tag the message</span>\nsession = mix(key, router_random, your_random)\ntag     = hmac(session, message)   <span class="c"># one-way: can\u2019t reverse</span>', foot:"That’s the whole handshake. The password is in <b>key</b>, and <b>key</b> never leaves your device.",
+  notes:"Walk the three lines slowly. 1) PBKDF2 turns the password into a key, and it’s slow on purpose — that slowness is what makes guessing expensive later. 2) mix brings in both random numbers. 3) hmac makes a one-way tag. You can check a tag, but you can’t run it backwards to get the key. Don’t dwell longer than a minute."},
+ {type:"code", cap:"In Python: prove the password without sending it", code:'<span class="k">def</span> matches(guess, cap):\n    key     = pbkdf2_sha1(guess, cap.name, <span class="k">4096</span>)\n    session = mix(key, cap.router_rand, cap.your_rand)\n    <span class="k">return</span> hmac(session, cap.message) == cap.tag\n\n<span class="c"># this runs on your laptop. the router is never contacted.</span>', foot:"Full script: <b>examples/wpa2_demo.py</b> — it builds a handshake and cracks it.",
+  notes:"This is the heart of wpa2_demo.py. The key line: matches() talks to no router. Once you’ve recorded one handshake, every guess is just local arithmetic. Which sets up the attack."},
+
+ {type:"principle", text:"So how is it actually broken?", n:"",
+  notes:"Transition. “The math is sound. You can’t reverse the tag. So where’s the weakness? It’s not in the math. It’s that you can guess as fast as your own computer allows.”"},
+ {type:"code", cap:"First idea: just try passwords at the router", code:'<span class="k">for</span> word <span class="k">in</span> common_passwords:\n    <span class="k">if</span> try_at_router(word):   <span class="c"># each try: a slow round-trip</span>\n        <span class="k">return</span> word          <span class="c"># ...and the router can lock you out</span>', foot:"A 12-character passphrase this way: about 3×10¹⁵ years. <b>This is why nobody does it.</b>",
+  notes:"Run examples/wpa2_online_guess.py live if you can. The point lands on its own: guessing at the router is hopelessly slow and it locks you out. So the attacker changes the game — they stop talking to the router."},
+ {type:"pipe", text:"The real attack: record once, guess at home.", steps:["<b>Scan</b> for networks nearby <span>— airodump-ng</span>", "<b>Deauth</b>: knock a device off for a second <span>— it reconnects</span>", "<b>Listen</b> and catch the reconnect handshake <span>— 4 packets</span>", "<b>Now you have the tag</b>, not the password", "<b>Guess offline</b>, millions a second <span>— wpa2_demo.py</span>"],
+  notes:"Walk the five steps. Scan: see the networks. Deauth: send a ‘you’re disconnected’ message so a device drops and reconnects — that reconnect is the handshake. Listen: capture those four packets. Now you hold the tag and the random numbers, but not the password. Then you leave: all the guessing happens offline, on your own machine, as fast as it can go. Real tools: airodump-ng, aireplay-ng, aircrack-ng or hashcat."},
+ {type:"gate", text:"Only on a network you own.", sub:"The deauth step disconnects real devices. Doing it to a network you don’t own is illegal in most countries. For this course: make your own hotspot, set the password, and attack that. Nothing else.",
+  notes:"Say this one plainly and don’t rush it. Steps 1–3 touch a live network, and that’s the line between learning and a crime. The safe lab: turn your phone into a hotspot, give it a password you choose, connect a laptop, and capture and crack that. Everyone practises on something that is theirs."},
+ {type:"principle", text:"Weak password, minutes. Strong one, never.", n:"",
+  notes:"The lesson of the whole story. “Once they have the handshake, the only thing standing between them and your network is your password. A word on a list falls in minutes. A long random passphrase isn’t on any list, so the offline attack runs forever and finds nothing.” Then tease: “But there’s still a flaw here — they got to try at all. WPA3 fixes that. That’s next.”"}
 ];
 
 const isNotes = location.search === "?notes";
@@ -122,6 +156,9 @@ if (!isNotes) {
     const inner = s.type === "laptop" ? `<div class="machine" aria-hidden="true"><div class="screen">${s.screen}</div><div class="base"></div></div>${big}`
       : s.type === "schema" ? `${big}${s.art}${s.q === false ? "" : '<p class="q"><span>' + (s.q || "Are you allowed to come in?") + '</span></p>'}`
       : s.type === "principle" ? `${s.n ? `<div class="n">${s.n}</div>` : ""}${big}`
+      : s.type === "code" ? `${s.cap ? `<div class="cap">${s.cap}</div>` : ""}<pre>${s.code}</pre>${s.foot ? `<div class="foot">${s.foot}</div>` : ""}`
+      : s.type === "pipe" ? `${big}<ol>${s.steps.map(t => `<li><div>${t}</div></li>`).join("")}</ol>`
+      : s.type === "gate" ? `${big}${s.sub ? `<div class="sub">${s.sub}</div>` : ""}`
       : s.type === "recap" ? `<ol>${s.list.map((t, i) => `<li><b>${i + 1}</b>${t}</li>`).join("")}</ol>` : big;
     return `<section class="slide ${s.type}${s.q === false ? " noq" : ""}">${inner}</section>`;
   }).join("") + '<div id="count"></div>');
