@@ -1,5 +1,5 @@
 ---
-title: "Part two · Your face: are you actually you?"
+title: "Face authentication"
 subtitle: "A show-and-tell series about authentication."
 author:
   name: "Dr. Adrian Cioanca"
@@ -14,7 +14,7 @@ date-format: long
 [LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio)
 :::
 
-Part one was about a secret you *know*: the wifi password. This one is about something you *are*: your face. The question changes shape completely.
+[The wifi walk](wifi.qmd) was about a secret you *know*: the password. This one is about something you *are*: your face. The question changes shape completely.
 
 When you first set up Face ID, you look into the phone and it takes you in. Call that day one. Every time you unlock it afterwards, it looks again and has to decide one thing.
 
@@ -184,30 +184,34 @@ Now look again at that picture, and at what I had to do to it.
 
 The three people beside me are blurred because they never agreed to this. I didn't ask them, and I didn't need to. Their faces were in a photo on the internet, and that is all it takes. Everything I did to find *myself*, anyone can do to find *them*, from pictures they never chose to hand over. That's the part that should sit uneasily. The same technology that conveniently unlocks your phone lets a stranger pick you out of a crowd in a photo you didn't know was taken.
 
-## Running it yourself
+## The catch: you can't change your face
 
-The whole pipeline is a few lines once the model is loaded. Point it at any faces you are free to use and see what it says.
+Being findable by anyone is bad enough. What makes it permanent is the next thing.
 
-Some things worth trying:
+> **A password you can change. A face you cannot.**
 
-- **Who do you look like?** Run your own photo against a folder of celebrities and read off the top of the list. (Spoiler: the number will be small.)
-- **Whose phone could you unlock?** Nobody's. But it's convincing to watch every score sit near zero.
-- **Pick two people you think look alike** and see if the model agrees. Doubles, lookalikes, a parent and child like the Bushes.
-- **Try twins**, if you can find two photos. This is the one case that can genuinely fool it, and it's worth seeing the number climb.
+That fingerprint is just numbers, and in the wifi walk we saw what happens to numbers: they leak, by the billion. The entire breach story applies here too, with one brutal difference. When a password leaks you change it and move on. When your face template leaks, there is no new face to issue. It's permanent. The same is true of your fingerprint, your iris, every part of you a scanner can measure.
 
-::: {.callout-warning title="Only with faces people are happy to share"}
-Use your own photos, public-domain portraits, or friends who have said yes. A face is personal data, and the whole lesson above is that matching someone without their consent is trivially easy, which is exactly why you shouldn't.
-:::
+That's exactly why a face should never be a secret you *send*. It belongs as a **local key**, not a shared password. And that is precisely what Face ID does. The template never leaves the phone, it's sealed in a chip called the Secure Enclave, and the face doesn't get sent anywhere to prove who you are. All it does is unlock a cryptographic key that's already sitting on the device. The phone answers "are you you?" by itself, in your hand, and what actually crosses the wire to a website is not your face at all. It's a signed proof, made with that key.
 
-::: {.callout-note collapse="true" title="The pipeline, with notes"}
-Not standard library this time: it needs a few packages and two pretrained models. Set-up:
+And that's one phone, in one hand, answering for one person. The next question is a different beast. Not *are you you?*, but *are you you, and are you allowed, a hundred thousand times a second?* Every time a card taps a reader at the supermarket, or a bank waves a payment through, something has to check who you are and what you're cleared to do, against databases the size of a country, in the blink of an eye. At that scale, speed stops being a detail and becomes the whole problem.
+
+## Replicate it yourself
+
+The whole pipeline is a few lines once the models are loaded. Point it at any faces you are free to use and see what it says.
+
+**Get the code and models.**
 
 ``` bash
+git clone https://github.com/tractumbio/passwords-to-passkeys
+cd passwords-to-passkeys
 pip install numpy opencv-python-headless onnxruntime
-# ArcFace (turns a face into 512 numbers) and YuNet (finds the face + landmarks):
-#   arcface : github.com/onnx/models  (vision/body_analysis/arcface)
-#   yunet   : github.com/opencv/opencv_zoo (models/face_detection_yunet)
+# Two pretrained models, downloaded once:
+#   arcface (a face -> 512 numbers)  : github.com/onnx/models  (vision/body_analysis/arcface)
+#   yunet   (finds the face + landmarks) : github.com/opencv/opencv_zoo (models/face_detection_yunet)
 ```
+
+**Run it.** The whole thing is two functions: turn a face into 512 numbers, then compare two faces.
 
 ``` python
 import numpy as np, cv2, onnxruntime as ort
@@ -234,29 +238,14 @@ def similarity(a, b):      # 1.0 = same direction, 0.0 = unrelated
 print(similarity("me_1.jpg", "me_2.jpg"))   # same person  -> ~0.8
 print(similarity("me.jpg",   "obama.jpg"))  # different     -> ~0.0
 ```
+
+### Ideas to try
+
+- **Who do you look like?** Run your own photo against a folder of celebrities and read off the top of the list. (Spoiler: the number will be small.)
+- **Whose phone could you unlock?** Nobody's. But it's convincing to watch every score sit near zero.
+- **Pick two people you think look alike** and see if the model agrees. Doubles, lookalikes, a parent and child like the Bushes.
+- **Try twins**, if you can find two photos. This is the one case that can genuinely fool it, and it's worth seeing the number climb.
+
+::: {.callout-warning title="Only with faces people are happy to share"}
+Use your own photos, public-domain portraits, or friends who have said yes. A face is personal data, and the whole lesson above is that matching someone without their consent is trivially easy, which is exactly why you shouldn't.
 :::
-
-## The catch: you can't change your face
-
-Being findable by anyone is bad enough. What makes it permanent is the next thing.
-
-> **A password you can change. A face you cannot.**
-
-That fingerprint is just numbers, and in Part one we saw what happens to numbers: they leak, by the billion. The entire breach story applies here too, with one brutal difference. When a password leaks you change it and move on. When your face template leaks, there is no new face to issue. It's permanent. The same is true of your fingerprint, your iris, every part of you a scanner can measure.
-
-That's exactly why a face should never be a secret you *send*. It belongs as a **local key**, not a shared password. And that is precisely what Face ID does. The template never leaves the phone, it's sealed in a chip called the Secure Enclave, and the face doesn't get sent anywhere to prove who you are. All it does is unlock a cryptographic key that's already sitting on the device. The phone answers "are you you?" by itself, in your hand, and what actually crosses the wire to a website is not your face at all. It's a signed proof, made with that key.
-
-And that's one phone, in one hand, answering for one person.
-
-The next question is a different beast. Not *are you you?*, but *are you you, and are you allowed, a hundred thousand times a second?* Every time a card taps a reader at the supermarket, or a bank waves a payment through, something has to check who you are and what you're cleared to do, against databases the size of a country, in the blink of an eye. At that scale, speed stops being a detail and becomes the whole problem.
-
-That's where the series goes next.
-
-## The series
-
-*Demystifying authentication*, one method at a time.
-
-1. [**Wireless security: principles and threats**](wifi.qmd). Proving you know the password.
-2. [**Face detection**](biometrics.qmd). Scary good, but the record is permanent. *(you're here)*
-
-*All the code and the write-ups live on GitHub: [tractumbio/passwords-to-passkeys](https://github.com/tractumbio/passwords-to-passkeys).*

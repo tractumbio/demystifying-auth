@@ -1,5 +1,5 @@
 ---
-title: "Part one · Wi-Fi: proving you know the password"
+title: "Wi-Fi security"
 subtitle: "A show-and-tell series about authentication."
 author:
   name: "Dr. Adrian Cioanca"
@@ -424,31 +424,33 @@ assert K_alice == K_bob  # same key: both equal 5**(a*b), and it never travels
 ```
 :::
 
-## That's wifi
+## Replicate it yourself
 
-End to end, the whole job was one thing: **prove you know a secret without ever showing it**, and the better the method got, the less it had to reveal. WPA2 proves it but leaves a recording behind. WPA3 proves it and leaves nothing to attack.
+Everything in this walk runs on your own machine: standard library only (Python 3.10+), in memory, against made-up networks. Nothing here touches a real router.
 
-A few things worth keeping, then. On WPA2 the length of your passphrase is the whole game: a real word falls in minutes, a long random one sits in no list and holds. Anything that has ever leaked is already gone, so [check your own](https://haveibeenpwned.com) and stop reusing it. And where your router offers WPA3, turn it on, because it fixes the thing a strong password can only paper over.
-
-Hold onto the bigger idea, though, because the next question is harder. Not *do you know a secret*, but *are you actually you?* That's where your face comes in, and it's a very different kind of proof.
-
-*Carry on to [Part two · Your face](biometrics.qmd).*
-
-### Run the code yourself
+**Get the code.**
 
 ``` bash
-python3 examples/wpa2_demo.py          # WPA2: build a handshake, crack it offline
-python3 examples/wpa2_online_guess.py  # why guessing at the router is hopeless
-python3 examples/wpa3_demo.py          # WPA3: same key, and the offline attack dies
+git clone https://github.com/tractumbio/passwords-to-passkeys
+cd passwords-to-passkeys
 ```
 
-Standard library only (Python 3.10+). Everything runs in memory against made-up networks. Test only what's yours.
+**Run the three demos, in order.**
 
-## The series
+``` bash
+python3 examples/wpa2_demo.py          # build a 4-way handshake, then crack it offline
+python3 examples/wpa2_online_guess.py  # why guessing at the router instead is hopeless
+python3 examples/wpa3_demo.py          # WPA3: the same shared key, and the offline attack dies
+```
 
-*Demystifying authentication*, one method at a time.
+The first builds a handshake and cracks it offline. The second shows why the attack has to happen offline, not at the router. The third shows WPA3 leaving nothing to grind.
 
-1. [**Wireless security: principles and threats**](wifi.qmd). Proving you know the password. *(you're here)*
-2. [**Face detection**](biometrics.qmd). Scary good, but the record is permanent.
+### Ideas to try
 
-*All the code and the write-ups live on GitHub: [tractumbio/passwords-to-passkeys](https://github.com/tractumbio/passwords-to-passkeys).*
+- **Break your own wifi.** Capture a handshake from a router you own and run it through hashcat, following the steps in *Breaking the password* above. If your passphrase is a dictionary word, it won't hold for long.
+- **If it falls, turn on WPA3.** Switch your router to WPA3 and run the same capture-and-crack again. The offline attack has nothing left to bite on.
+- **Generate random passphrases.** A long random string lives in no wordlist, so there's nothing to look up and nothing to guess. Make a few, try to crack them, and watch a dictionary attack give up. And anything that has ever leaked is already gone, so [check your own](https://haveibeenpwned.com) and stop reusing it.
+
+::: {.callout-warning title="Only on networks that are yours"}
+Capture and crack only your own wifi, or one you have explicit permission to test. The passwords and networks in this walk are made up, and the attacks only ever ran against them.
+:::

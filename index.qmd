@@ -23,11 +23,11 @@ Each walk takes one everyday thing, asks how it proves who you are, and then tri
 
 ## The walks
 
-### [Part one · Wi-Fi](wifi.qmd)
+### [Wi-Fi security](wifi.qmd)
 
 How your laptop proves it knows the wifi password **without ever sending it**, and what an attacker does instead: record one handshake, then guess offline. WPA2, WPA3, a real handshake cracked on a laptop GPU, and why a long passphrase is the whole game.
 
-### [Part two · Your face](biometrics.qmd)
+### [Face authentication](biometrics.qmd)
 
 What actually happens when your phone recognises you. A **real** face-recognition model, taken apart step by step: pixels, kernels, a 512-number fingerprint, and a map of face-space showing why two photos of the same person match while everyone else, me included, sits far apart.
 

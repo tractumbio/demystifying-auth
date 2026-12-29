@@ -19,9 +19,9 @@ website:
       - href: index.qmd
         text: Home
       - href: wifi.qmd
-        text: "Part one · Wi-Fi"
+        text: "Wi-Fi security"
       - href: biometrics.qmd
-        text: "Part two · Faces"
+        text: "Face authentication"
     right:
       - icon: linkedin
         href: "https://www.linkedin.com/in/adrian-c-58743b25a"
