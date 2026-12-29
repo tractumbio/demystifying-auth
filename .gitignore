@@ -11,3 +11,6 @@ __pycache__/
 /_site/
 
 **/*.quarto_ipynb
+
+# biometrics (Part two) build env — heavy, not committed
+/.venv-bio/
