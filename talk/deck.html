@@ -29,6 +29,7 @@ body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--
 .schema{align-items:center;justify-content:flex-start;text-align:center;padding-top:calc(var(--u)*4.5)}
 .schema p.big{font-size:calc(var(--u)*4)}
 .schema svg{width:min(calc(var(--u)*76),90vw);height:auto;margin-top:calc(var(--u)*2.5)}
+.noq svg{margin-top:calc(var(--u)*6)}
 .schema .q{position:absolute;left:0;right:0;bottom:calc(var(--u)*5);font-size:calc(var(--u)*3.4);font-weight:700}
 .schema .q span{background:var(--sun);padding:.25em .7em;border-radius:.3em}
 @media (orientation:portrait){.schema svg{margin-top:16vh}.schema .q{bottom:16vh}}
@@ -63,6 +64,16 @@ const mail = `<rect x="-58" y="-40" width="116" height="80" rx="8"/><path d="M-5
 const wifi = `<path d="M-62-14q62-56 124 0M-38 12q38-34 76 0"/><circle cx="0" cy="38" r="8" fill="#14213a"/>`;
 const bank = `<path d="M-60-12L0-48l60 36zM-56 44H56M-40-4v40M0-4v40M40-4v40"/>`;
 
+const arrow = `<path d="M0 0h70M48-20l22 20-22 20"/>`;
+const box = `<rect width="220" height="220" rx="16" fill="#14213a"/><text x="110" y="152" font-size="130" font-weight="700" text-anchor="middle" fill="#ffc83d" stroke="none">?</text>`;
+const tick = `<circle r="62" fill="#fff"/><path d="M-28 2l20 22 38-44"/>`;
+const notebook = `<rect width="330" height="370" rx="14" fill="#fff"/><path d="M62 0v370M-14 60h34M-14 143h34M-14 226h34M-14 309h34"/><path d="M96 66h180M96 116h140M96 254h190M96 304h110" stroke-width="5"/><rect x="92" y="150" width="200" height="66" rx="8" fill="#ffc83d" stroke="none"/>${words(192, 195, 34, "why??")}`;
+const pencil = `<path d="M0 0l22-62L176-216l40 40L62-22zM22-62l40 40M146-186l40 40" fill="#fff"/>`;
+const step = (icon, name, sub) => `<rect width="270" height="220" rx="14" fill="#fff"/>${at_(135, 110, icon)}${words(135, 288, 42, name)}<text x="135" y="336" font-size="30" text-anchor="middle" fill="#14213a" stroke="none">${sub}</text>`;
+const bulb = `<path d="M-26 34c0-22-28-32-28-66a54 54 0 0 1 108 0c0 34-28 44-28 66z" fill="#ffc83d"/><path d="M-22 54h44M-12 74h24"/>`;
+const maths = `<text y="24" font-size="68" font-weight="600" text-anchor="middle" fill="#14213a" stroke="none">y = f(x)</text>`;
+const terminal = `<rect x="-92" y="-66" width="184" height="132" rx="10" fill="#14213a"/><path d="M-62-26l26 24-26 24M-18 26h50" stroke="#ffc83d"/>`;
+
 // EDIT HERE. One entry is one slide: text is what the audience sees, notes are for you.
 const slides = [
  {type:"laptop", text:"This is my laptop.", screen:"",
@@ -76,7 +87,14 @@ const slides = [
  {type:"schema", text:"And once you’re in, more doors.", art:svg(at_(95, 10, door(mail, "Email")) + at_(395, 10, door(wifi, "Wifi")) + at_(695, 10, door(bank, "Bank"))),
   notes:"“And once you’re in, there are more doors. Email. Wifi. Your bank. Each with its own lock.”"},
  {type:"principle", text:"The lock keeps changing. The question doesn’t.",
-  notes:"“But every one of them, old or new, is asking the same thing: are you allowed to come in?”"}
+  notes:"“But every one of them, old or new, is asking the same thing: are you allowed to come in?”"},
+
+ {type:"schema", q:false, text:"I want to look inside the lock.", art:svg(at_(30, 150, field, .82) + at_(395, 191, arrow) + at_(490, 81, box) + at_(735, 191, arrow) + at_(890, 191, tick)),
+  notes:"“You type something in, and the door opens or it doesn’t. What happens in the middle? That’s what I want to do today: go through how these systems actually work, and the math and cryptography behind them.”"},
+ {type:"schema", q:false, text:"I’m not an expert. I kept notes.", art:svg(at_(300, 14, notebook) + at_(600, 330, pencil)),
+  notes:"“I’m not doing this because I’m an expert. I’m doing it because I felt it was necessary to know. And as I learnt, I kept notes. These are my notes.”"},
+ {type:"schema", q:false, text:"The idea. The math. Then we try to break it.", art:svg(at_(45, 20, step(bulb, "1. Idea", "what it does")) + at_(365, 20, step(maths, "2. Math", "why it works")) + at_(685, 20, step(terminal, "3. Code", "can we crack it?"))),
+  notes:"“Every part goes the same way. First the idea, in plain words. Then a high-level look at the math behind it. Then we put it into practice, with some code that shows the algorithm and tries to crack some passwords.” Add: “Made-up passwords. Not yours.”"}
 ];
 
 const isNotes = location.search === "?notes";
@@ -88,10 +106,10 @@ if (!isNotes) {
   document.body.insertAdjacentHTML("beforeend", slides.map(s => {
     const big = `<p class="big">${s.text}</p>`;
     const inner = s.type === "laptop" ? `<div class="machine" aria-hidden="true"><div class="screen">${s.screen}</div><div class="base"></div></div>${big}`
-      : s.type === "schema" ? `${big}${s.art}<p class="q"><span>Are you allowed to come in?</span></p>`
+      : s.type === "schema" ? `${big}${s.art}${s.q === false ? "" : '<p class="q"><span>Are you allowed to come in?</span></p>'}`
       : s.type === "principle" ? `${s.n ? `<div class="n">${s.n}</div>` : ""}${big}`
       : s.type === "recap" ? `<ol>${s.list.map((t, i) => `<li><b>${i + 1}</b>${t}</li>`).join("")}</ol>` : big;
-    return `<section class="slide ${s.type}">${inner}</section>`;
+    return `<section class="slide ${s.type}${s.q === false ? " noq" : ""}">${inner}</section>`;
   }).join("") + '<div id="count"></div>');
   at = clamp((parseInt(location.hash.slice(1), 10) || 1) - 1);
 } else {
