@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passwords to passkeys: authentication, hands-on</title><style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1d2430;background:#fff}
+main,nav,header{max-width:820px;margin:auto;padding:0 20px}
+header{padding-top:48px}
+h1{font-size:2.1rem;text-wrap:balance;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.6rem;margin:64px 0 16px;padding-top:20px;border-top:2px solid #1f5f8b}
+h3{font-size:1.2rem;margin:36px 0 8px}
+a{color:#1f5f8b}
+nav ul{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;list-style:none}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid #d5dbe3}
+th{background:#eef3f7}
+code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:#eef1f5;padding:1px 4px;border-radius:3px}
+pre{overflow-x:auto;background:#f6f8fa;border:1px solid #d5dbe3;border-radius:6px;padding:14px;font-size:.86rem;line-height:1.5}
+pre code{background:none;padding:0;font-size:1em}
+summary{cursor:pointer;font-weight:600;color:#1f5f8b}
+details{margin:12px 0}
+@media print{h2{break-before:page}pre{white-space:pre-wrap}nav{display:none}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.code .hll { background-color: #ffffcc }
+.code { background: #f8f8f8; }
+.code .c { color: #3D7B7B; font-style: italic } /* Comment */
+.code .err { border: 1px solid #F00 } /* Error */
+.code .k { color: #008000; font-weight: bold } /* Keyword */
+.code .o { color: #666 } /* Operator */
+.code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.code .cp { color: #9C6500 } /* Comment.Preproc */
+.code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.code .gd { color: #A00000 } /* Generic.Deleted */
+.code .ge { font-style: italic } /* Generic.Emph */
+.code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.code .gr { color: #E40000 } /* Generic.Error */
+.code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.code .gi { color: #008400 } /* Generic.Inserted */
+.code .go { color: #717171 } /* Generic.Output */
+.code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.code .gs { font-weight: bold } /* Generic.Strong */
+.code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.code .gt { color: #04D } /* Generic.Traceback */
+.code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.code .kp { color: #008000 } /* Keyword.Pseudo */
+.code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.code .kt { color: #B00040 } /* Keyword.Type */
+.code .m { color: #666 } /* Literal.Number */
+.code .s { color: #BA2121 } /* Literal.String */
+.code .na { color: #687822 } /* Name.Attribute */
+.code .nb { color: #008000 } /* Name.Builtin */
+.code .nc { color: #00F; font-weight: bold } /* Name.Class */
+.code .no { color: #800 } /* Name.Constant */
+.code .nd { color: #A2F } /* Name.Decorator */
+.code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.code .nf { color: #00F } /* Name.Function */
+.code .nl { color: #767600 } /* Name.Label */
+.code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.code .nv { color: #19177C } /* Name.Variable */
+.code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.code .w { color: #BBB } /* Text.Whitespace */
+.code .mb { color: #666 } /* Literal.Number.Bin */
+.code .mf { color: #666 } /* Literal.Number.Float */
+.code .mh { color: #666 } /* Literal.Number.Hex */
+.code .mi { color: #666 } /* Literal.Number.Integer */
+.code .mo { color: #666 } /* Literal.Number.Oct */
+.code .sa { color: #BA2121 } /* Literal.String.Affix */
+.code .sb { color: #BA2121 } /* Literal.String.Backtick */
+.code .sc { color: #BA2121 } /* Literal.String.Char */
+.code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.code .s2 { color: #BA2121 } /* Literal.String.Double */
+.code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.code .sx { color: #008000 } /* Literal.String.Other */
+.code .sr { color: #A45A77 } /* Literal.String.Regex */
+.code .s1 { color: #BA2121 } /* Literal.String.Single */
+.code .ss { color: #19177C } /* Literal.String.Symbol */
+.code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.code .fm { color: #00F } /* Name.Function.Magic */
+.code .vc { color: #19177C } /* Name.Variable.Class */
+.code .vg { color: #19177C } /* Name.Variable.Global */
+.code .vi { color: #19177C } /* Name.Variable.Instance */
+.code .vm { color: #19177C } /* Name.Variable.Magic */
+.code .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><header><h1>Passwords to passkeys: authentication, hands-on</h1><p>A short course on how systems check who you are: where each method came from, the
+principles that outlast the methods, and the attacks that forced each change.
+Every threat has a runnable example, and most show a weak version next to the fixed one.</p></header><nav><ul><li><a href="#01-timeline">Lesson 1: Timeline</a></li><li><a href="#02-principles">Lesson 2: Principles</a></li><li><a href="#03-threats">Lesson 3: Threats</a></li><li><a href="#04-exercises">Lesson 4: Exercises</a></li></ul></nav><main><h3>Safety</h3><p>The examples run entirely in memory against made-up accounts. They are teaching models,
+not libraries: in production use a maintained authentication library or provider. Test only
+systems you own or have written permission to test.</p><h2 id="01-timeline">Lesson 1: Timeline</h2>
+<p>Each method below solved a problem with the one before it, and most left a new one behind.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Development</th>
+<th>Why it mattered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1961</td>
+<td>MIT's CTSS gives users passwords</td>
+<td>People sharing one computer could keep files private. The passwords were stored readable, and in 1962 a user printed the whole list.</td>
+</tr>
+<tr>
+<td>Late 1960s</td>
+<td>Cambridge stores passwords through a one-way function</td>
+<td>A stolen password file no longer reveals passwords directly.</td>
+</tr>
+<tr>
+<td>1976</td>
+<td>Diffie and Hellman publish public-key cryptography</td>
+<td>Opens the way to proving identity without sharing a secret.</td>
+</tr>
+<tr>
+<td>1978</td>
+<td>Needham–Schroeder protocol</td>
+<td>Authentication over a network using keys and nonces.</td>
+</tr>
+<tr>
+<td>1979</td>
+<td>Morris and Thompson describe salted Unix password hashing</td>
+<td>The same password no longer produces the same hash for everyone.</td>
+</tr>
+<tr>
+<td>1981</td>
+<td>Lamport's one-time password scheme</td>
+<td>An overheard password cannot be used again.</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>Hardware code tokens and Kerberos</td>
+<td>Possession becomes a second factor; tickets give single sign-on inside an organization.</td>
+</tr>
+<tr>
+<td>1994</td>
+<td>Browser cookies</td>
+<td>The web can remember a login, so stealing a session becomes as useful as stealing a password.</td>
+</tr>
+<tr>
+<td>1999</td>
+<td>bcrypt</td>
+<td>Password hashing becomes deliberately slow, with an adjustable cost.</td>
+</tr>
+<tr>
+<td>2005</td>
+<td>SAML 2.0, OpenID, HOTP (RFC 4226)</td>
+<td>Login moves across organizations; one-time codes get an open standard.</td>
+</tr>
+<tr>
+<td>2009</td>
+<td>RockYou breach</td>
+<td>About 32 million plaintext passwords leak and become a standard guessing list.</td>
+</tr>
+<tr>
+<td>2011</td>
+<td>TOTP (RFC 6238)</td>
+<td>Time-based codes on any phone, without a special token.</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>OAuth 2.0 (RFC 6749)</td>
+<td>Apps get limited access without seeing the user's password.</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>OpenID Connect; FIDO U2F</td>
+<td>A standard login layer on OAuth; security keys that resist phishing.</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>JWT (RFC 7519), PKCE (RFC 7636), Argon2 wins the Password Hashing Competition</td>
+<td>Portable signed tokens, safer mobile login, memory-hard hashing.</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>NIST SP 800-63B, revision 3</td>
+<td>US guidance drops routine password expiry and composition rules, and calls for checking against known-breached passwords.</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>WebAuthn becomes a W3C standard</td>
+<td>Public-key login works in ordinary browsers.</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>Apple, Google and Microsoft back passkeys</td>
+<td>Synced credentials make public-key login practical for consumers.</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>OAuth security best practice (RFC 9700); NIST SP 800-63, revision 4</td>
+<td>A decade of attack lessons is written into the guidance.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Four eras</h3>
+<ol>
+<li><strong>Shared secret:</strong> you and the server both know the password.</li>
+<li><strong>Protected secret:</strong> the server keeps only a slow, salted hash.</li>
+<li><strong>Added factor:</strong> a code or device backs up the password.</li>
+<li><strong>No shared secret:</strong> your device signs a challenge, and the server holds only a public key.</li>
+</ol>
+<p>The old eras have not ended. Many systems today run all four at once, and attackers choose
+the weakest one available.</p>
+<h3>Check yourself</h3>
+<ul>
+<li>Which developments protect a password <em>in storage</em>, and which protect it <em>in transit</em>?</li>
+<li>Why did cookies create a new target, even for sites with strong passwords?</li>
+</ul><h2 id="02-principles">Lesson 2: Principles</h2>
+<h3>Three questions that get confused</h3>
+<ul>
+<li><strong>Identification:</strong> who do you claim to be? (a username)</li>
+<li><strong>Authentication:</strong> can you prove it? (a password, a passkey)</li>
+<li><strong>Authorization:</strong> what are you allowed to do? (permissions)</li>
+</ul>
+<p>Being logged in answers only the second. Check permissions separately on every request.</p>
+<h3>Factors</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Examples</th>
+<th>Typical weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Something you know</td>
+<td>Password, PIN</td>
+<td>Guessed, reused, phished</td>
+</tr>
+<tr>
+<td>Something you have</td>
+<td>Phone, security key</td>
+<td>Lost, stolen, SIM-swapped (for SMS)</td>
+</tr>
+<tr>
+<td>Something you are</td>
+<td>Fingerprint, face</td>
+<td>Cannot be changed if copied</td>
+</tr>
+</tbody>
+</table></div>
+<p>Multi-factor means <em>different</em> categories. A password plus a security question is one factor twice.
+With a passkey, a fingerprint usually just unlocks the key on the device; it is not sent to the website.</p>
+<h3>Principles that outlast the methods</h3>
+<ol>
+<li><strong>Store nothing worth stealing.</strong> Hash passwords with Argon2id, scrypt or bcrypt. Better, hold only public keys.</li>
+<li><strong>Make every proof fresh.</strong> A nonce, counter or timestamp stops an old proof being replayed.</li>
+<li><strong>Bind the proof to its context.</strong> A proof made for one site should be useless on another. This is what defeats phishing.</li>
+<li><strong>Protect the session like the password.</strong> Use long random identifiers, issue a new one at login, expire them, and set cookies <code>Secure</code>, <code>HttpOnly</code> and <code>SameSite</code>.</li>
+<li><strong>Limit guessing.</strong> Throttle attempts, and give the same answer for a wrong password and an unknown account.</li>
+<li><strong>Let the server choose the rules.</strong> Never let a token or client pick the algorithm used to check it.</li>
+<li><strong>Treat recovery as a login.</strong> An attacker will use "forgot password" if it is easier than the front door.</li>
+<li><strong>Fail closed.</strong> If a check errors or is missing, deny access.</li>
+</ol>
+<h3>Delegated login</h3>
+<ul>
+<li><strong>OAuth 2.0</strong> lets an app <em>act</em> for a user with limited access. By itself it is not a login protocol.</li>
+<li><strong>OpenID Connect</strong> adds an ID token on top, which says <em>who</em> logged in.</li>
+<li><strong>SAML</strong> does a similar job using XML, mostly for workplace single sign-on.</li>
+</ul>
+<h3>Choosing a method</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Reasonable default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consumer site</td>
+<td>Passkeys, with passwords and an authenticator app as fallback</td>
+</tr>
+<tr>
+<td>Staff and administrators</td>
+<td>Passkeys or security keys required, through single sign-on</td>
+</tr>
+<tr>
+<td>Mobile or single-page app</td>
+<td>OpenID Connect with the authorization code flow and PKCE</td>
+</tr>
+<tr>
+<td>Service to service</td>
+<td>Short-lived workload credentials or mutual TLS, not long-lived shared keys</td>
+</tr>
+</tbody>
+</table></div><h2 id="03-threats">Lesson 3: Threats</h2>
+<p>Run each example as you read. Most show a weak version next to a fixed one.</p>
+<h3>1. Stolen password database</h3>
+<p><strong>Attack:</strong> copy the database, then hash a wordlist and look for matches. Without salts, one pass tests every user.</p>
+<p><strong>Defence:</strong> a unique salt and a slow, memory-hard hash.</p>
+<details open><summary>Code: password_storage.py</summary><div class="code"><pre><span></span><span class="sd">"""Threat 1: a stolen password database."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">WORDLIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"123456"</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">,</span> <span class="s2">"sunshine"</span><span class="p">,</span> <span class="s2">"letmein"</span><span class="p">]</span>
+<span class="c1"># About 128 MiB of memory per hash. Tune cost to your own hardware.</span>
+<span class="n">SCRYPT</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="o">**</span><span class="mi">17</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">maxmem</span><span class="o">=</span><span class="mi">256</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span> <span class="n">dklen</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">weak_hash</span><span class="p">(</span><span class="n">password</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""WEAK: fast, and identical for everyone with the same password."""</span>
+    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">password</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">crack</span><span class="p">(</span><span class="n">stolen</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One pass over the wordlist tests every user at once."""</span>
+    <span class="n">lookup</span> <span class="o">=</span> <span class="p">{</span><span class="n">weak_hash</span><span class="p">(</span><span class="n">word</span><span class="p">):</span> <span class="n">word</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">WORDLIST</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">user</span><span class="p">:</span> <span class="n">lookup</span><span class="p">[</span><span class="n">h</span><span class="p">]</span> <span class="k">for</span> <span class="n">user</span><span class="p">,</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">stolen</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">lookup</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">strong_hash</span><span class="p">(</span><span class="n">password</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""FIXED: a random salt per user and a slow, memory-hard function."""</span>
+    <span class="n">salt</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">urandom</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">salt</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">scrypt</span><span class="p">(</span><span class="n">password</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">salt</span><span class="o">=</span><span class="n">salt</span><span class="p">,</span> <span class="o">**</span><span class="n">SCRYPT</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="n">password</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
+    <span class="n">salt</span><span class="p">,</span> <span class="n">expected</span> <span class="o">=</span> <span class="n">record</span>
+    <span class="n">actual</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">scrypt</span><span class="p">(</span><span class="n">password</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">salt</span><span class="o">=</span><span class="n">salt</span><span class="p">,</span> <span class="o">**</span><span class="n">SCRYPT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">actual</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">stolen</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ana"</span><span class="p">:</span> <span class="n">weak_hash</span><span class="p">(</span><span class="s2">"sunshine"</span><span class="p">),</span> <span class="s2">"ben"</span><span class="p">:</span> <span class="n">weak_hash</span><span class="p">(</span><span class="s2">"sunshine"</span><span class="p">)}</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Weak hashes cracked:"</span><span class="p">,</span> <span class="n">crack</span><span class="p">(</span><span class="n">stolen</span><span class="p">))</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">strong_hash</span><span class="p">(</span><span class="s2">"sunshine"</span><span class="p">),</span> <span class="n">strong_hash</span><span class="p">(</span><span class="s2">"sunshine"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Same password, same strong record?"</span><span class="p">,</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Correct password accepted?"</span><span class="p">,</span> <span class="n">verify</span><span class="p">(</span><span class="s2">"sunshine"</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Note: a weak password is still guessable, just far more slowly."</span><span class="p">)</span>
+</pre></div>
+</details>
+<h3>2. Guessing and credential stuffing</h3>
+<p><strong>Attack:</strong> try common passwords, or pairs leaked from another site. Different error messages also reveal which accounts exist.</p>
+<p><strong>Defence:</strong> throttle by account <em>and</em> source, check new passwords against breach lists, give one generic error, and add a second factor. A hard lockout lets attackers lock out real users, so prefer a temporary delay.</p>
+<details open><summary>Code: login_throttle.py</summary><div class="code"><pre><span></span><span class="sd">"""Threat 2: password guessing and account enumeration."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">password_storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">strong_hash</span><span class="p">,</span> <span class="n">verify</span>
+
+<span class="n">GENERIC_ERROR</span> <span class="o">=</span> <span class="s2">"Incorrect username or password"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Login</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">users</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">strong_hash</span><span class="p">(</span><span class="n">pw</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">pw</span> <span class="ow">in</span> <span class="n">users</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="c1"># Checked for unknown users, so both cases do the same slow work.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dummy</span> <span class="o">=</span> <span class="n">strong_hash</span><span class="p">(</span><span class="s2">"no such user"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">limit</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">period</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span> <span class="o">=</span> <span class="n">limit</span><span class="p">,</span> <span class="n">period</span><span class="p">,</span> <span class="n">clock</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">failures</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">attempt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">password</span><span class="p">):</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+        <span class="n">recent</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">failures</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">now</span> <span class="o">-</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">period</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">failures</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="n">recent</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">recent</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">limit</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"Too many attempts. Try again later"</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="n">verify</span><span class="p">(</span><span class="n">password</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dummy</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">matches</span> <span class="ow">and</span> <span class="n">user</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">failures</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"Welcome"</span>
+        <span class="n">recent</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">now</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="n">GENERIC_ERROR</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">login</span> <span class="o">=</span> <span class="n">Login</span><span class="p">({</span><span class="s2">"ana"</span><span class="p">:</span> <span class="s2">"correct horse"</span><span class="p">},</span> <span class="n">limit</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Unknown user:  "</span><span class="p">,</span> <span class="n">login</span><span class="o">.</span><span class="n">attempt</span><span class="p">(</span><span class="s2">"nobody"</span><span class="p">,</span> <span class="s2">"guess"</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">guess</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"123456"</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">,</span> <span class="s2">"letmein"</span><span class="p">,</span> <span class="s2">"correct horse"</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ana / </span><span class="si">{</span><span class="n">guess</span><span class="si">!r}</span><span class="s2">:"</span><span class="p">,</span> <span class="n">login</span><span class="o">.</span><span class="n">attempt</span><span class="p">(</span><span class="s2">"ana"</span><span class="p">,</span> <span class="n">guess</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Even the right password waits once the limit is reached."</span><span class="p">)</span>
+</pre></div>
+</details>
+<h3>3. Replay</h3>
+<p><strong>Attack:</strong> record a valid login message and send it again. Hashing the password first does not help, because the hash becomes the password.</p>
+<p><strong>Defence:</strong> TLS, plus a random challenge that is accepted once.</p>
+<details open><summary>Code: challenge_response.py</summary><div class="code"><pre><span></span><span class="sd">"""Threat 3: replaying a recorded login."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">respond</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">challenge</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">challenge</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">WeakServer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""WEAK: the proof never changes, so a recording works forever."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expected</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">proof</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">proof</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">NonceServer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""FIXED: each proof answers a fresh challenge that is accepted once."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending</span> <span class="o">=</span> <span class="n">key</span><span class="p">,</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">challenge</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">nonce</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_bytes</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">nonce</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">nonce</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nonce</span><span class="p">,</span> <span class="n">proof</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">nonce</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">nonce</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">proof</span><span class="p">,</span> <span class="n">respond</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">nonce</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_bytes</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+    <span class="n">weak</span> <span class="o">=</span> <span class="n">WeakServer</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="n">recorded</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Weak:  login"</span><span class="p">,</span> <span class="n">weak</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">recorded</span><span class="p">),</span> <span class="s2">"| replay"</span><span class="p">,</span> <span class="n">weak</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">recorded</span><span class="p">))</span>
+    <span class="n">server</span> <span class="o">=</span> <span class="n">NonceServer</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="n">nonce</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">challenge</span><span class="p">()</span>
+    <span class="n">proof</span> <span class="o">=</span> <span class="n">respond</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">nonce</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Fixed: login"</span><span class="p">,</span> <span class="n">server</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">nonce</span><span class="p">,</span> <span class="n">proof</span><span class="p">),</span> <span class="s2">"| replay"</span><span class="p">,</span> <span class="n">server</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">nonce</span><span class="p">,</span> <span class="n">proof</span><span class="p">))</span>
+</pre></div>
+</details>
+<h3>4. One-time-code abuse</h3>
+<p><strong>Attack:</strong> reuse a code inside its time window, or trick the user into typing it into a fake page.</p>
+<p><strong>Defence:</strong> accept each time step once and throttle guesses. This does not stop live phishing; see threat 8.</p>
+<details open><summary>Code: totp.py</summary><div class="code"><pre><span></span><span class="sd">"""Threat 4: one-time codes (RFC 6238), and stopping their reuse."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hotp</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">counter</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">mac</span> <span class="o">=</span> <span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&gt;Q"</span><span class="p">,</span> <span class="n">counter</span><span class="p">),</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha1</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+    <span class="n">offset</span> <span class="o">=</span> <span class="n">mac</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&amp;</span> <span class="mh">0x0F</span>
+    <span class="n">number</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">"&gt;I"</span><span class="p">,</span> <span class="n">mac</span><span class="p">[</span><span class="n">offset</span><span class="p">:</span><span class="n">offset</span> <span class="o">+</span> <span class="mi">4</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&amp;</span> <span class="mh">0x7FFFFFFF</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">number</span> <span class="o">%</span> <span class="mi">10</span><span class="o">**</span><span class="n">digits</span><span class="p">)</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="n">digits</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">totp</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">hotp</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">)</span> <span class="o">//</span> <span class="n">step</span><span class="p">,</span> <span class="n">digits</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Verifier</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_used</span> <span class="o">=</span> <span class="n">key</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">now</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Allow slight clock drift, but accept each time step only once."""</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">)</span> <span class="o">//</span> <span class="mi">30</span>
+        <span class="k">for</span> <span class="n">counter</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">current</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span><span class="p">),</span> <span class="n">current</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">window</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">counter</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_used</span> <span class="ow">and</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">hotp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">counter</span><span class="p">),</span> <span class="n">code</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">last_used</span> <span class="o">=</span> <span class="n">counter</span>
+                <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">key</span><span class="p">,</span> <span class="n">now</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_bytes</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">code</span><span class="p">,</span> <span class="n">verifier</span> <span class="o">=</span> <span class="n">totp</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">now</span><span class="p">),</span> <span class="n">Verifier</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Code:"</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"First use accepted?"</span><span class="p">,</span> <span class="n">verifier</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">now</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Reuse accepted?    "</span><span class="p">,</span> <span class="n">verifier</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">now</span><span class="p">))</span>
+</pre></div>
+</details>
+<h3>5. Session fixation and theft</h3>
+<p><strong>Attack:</strong> plant a known session identifier in the victim's browser, wait for them to log in, then use it. Theft through malware or script injection skips login altogether.</p>
+<p><strong>Defence:</strong> issue a new identifier at login, set cookie protections, use short lifetimes, and ask again before sensitive actions.</p>
+<details open><summary>Code: sessions.py</summary><div class="code"><pre><span></span><span class="sd">"""Threat 5: session fixation."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Site</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rotate_on_login</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rotate</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span> <span class="o">=</span> <span class="n">rotate_on_login</span><span class="p">,</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">sid</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">[</span><span class="n">sid</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># not logged in yet</span>
+        <span class="k">return</span> <span class="n">sid</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sid</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Called after the user's credentials have been checked."""</span>
+        <span class="k">if</span> <span class="n">sid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"unknown session"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rotate</span><span class="p">:</span>  <span class="c1"># FIXED: drop the old identifier and issue a new one</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">[</span><span class="n">sid</span><span class="p">]</span>
+            <span class="n">sid</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">[</span><span class="n">sid</span><span class="p">]</span> <span class="o">=</span> <span class="n">user</span>
+        <span class="k">return</span> <span class="n">sid</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">whoami</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sid</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">sid</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fixation</span><span class="p">(</span><span class="n">site</span><span class="p">):</span>
+    <span class="n">planted</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">visit</span><span class="p">()</span>       <span class="c1"># the attacker gets an identifier...</span>
+    <span class="n">site</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">planted</span><span class="p">,</span> <span class="s2">"ana"</span><span class="p">)</span>   <span class="c1"># ...and the victim logs in while using it</span>
+    <span class="k">return</span> <span class="n">site</span><span class="o">.</span><span class="n">whoami</span><span class="p">(</span><span class="n">planted</span><span class="p">)</span>  <span class="c1"># who is the attacker now?</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Same identifier kept: attacker is"</span><span class="p">,</span> <span class="n">fixation</span><span class="p">(</span><span class="n">Site</span><span class="p">(</span><span class="n">rotate_on_login</span><span class="o">=</span><span class="kc">False</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"New one at login:     attacker is"</span><span class="p">,</span> <span class="n">fixation</span><span class="p">(</span><span class="n">Site</span><span class="p">(</span><span class="n">rotate_on_login</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Cookie: Set-Cookie: __Host-sid=...; Path=/; Secure; HttpOnly; SameSite=Lax"</span><span class="p">)</span>
+</pre></div>
+</details>
+<h3>6. Token forgery</h3>
+<p><strong>Attack:</strong> edit a JWT and set its header to <code>alg: none</code>, so a careless server skips the signature.</p>
+<p><strong>Defence:</strong> fix the algorithm on the server and check signature, expiry, issuer and audience.</p>
+<details open><summary>Code: signed_tokens.py</summary><div class="code"><pre><span></span><span class="sd">"""Threat 6: forging a JWT with alg: none."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">b64</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">base64</span><span class="o">.</span><span class="n">urlsafe_b64encode</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="sa">b</span><span class="s2">"="</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">unb64</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">base64</span><span class="o">.</span><span class="n">urlsafe_b64decode</span><span class="p">(</span><span class="n">text</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sign</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">b64</span><span class="p">(</span><span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">message</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">issue</span><span class="p">(</span><span class="n">claims</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="n">b64</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"alg"</span><span class="p">:</span> <span class="s2">"HS256"</span><span class="p">,</span> <span class="s2">"typ"</span><span class="p">:</span> <span class="s2">"JWT"</span><span class="p">})</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+    <span class="n">body</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">header</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">b64</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">claims</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sign</span><span class="p">(</span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_weak</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""WEAK: lets the token decide whether it needs a signature."""</span>
+    <span class="n">header</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">signature</span> <span class="o">=</span> <span class="n">token</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">unb64</span><span class="p">(</span><span class="n">header</span><span class="p">))[</span><span class="s2">"alg"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"none"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">signature</span><span class="p">,</span> <span class="n">sign</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">header</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">payload</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">key</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bad signature"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">unb64</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">audience</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""FIXED: the server sets the algorithm, then checks the claims."""</span>
+    <span class="n">header</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">signature</span> <span class="o">=</span> <span class="n">token</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">unb64</span><span class="p">(</span><span class="n">header</span><span class="p">))</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alg"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"HS256"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unexpected algorithm"</span><span class="p">)</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="n">sign</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">header</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">payload</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">signature</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">expected</span><span class="o">.</span><span class="n">encode</span><span class="p">()):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bad signature"</span><span class="p">)</span>
+    <span class="n">claims</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">unb64</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"aud"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">audience</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"wrong audience"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"exp"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="k">if</span> <span class="n">now</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">now</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expired"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">claims</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">forge</span><span class="p">(</span><span class="n">claims</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">b64</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s1">'alg'</span><span class="p">:</span><span class="w"> </span><span class="s1">'none'</span><span class="p">})</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">b64</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">claims</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="si">}</span><span class="s2">."</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_bytes</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+    <span class="n">claims</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sub"</span><span class="p">:</span> <span class="s2">"ana"</span><span class="p">,</span> <span class="s2">"aud"</span><span class="p">:</span> <span class="s2">"shop"</span><span class="p">,</span> <span class="s2">"exp"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">300</span><span class="p">}</span>
+    <span class="n">fake</span> <span class="o">=</span> <span class="n">forge</span><span class="p">({</span><span class="o">**</span><span class="n">claims</span><span class="p">,</span> <span class="s2">"sub"</span><span class="p">:</span> <span class="s2">"admin"</span><span class="p">})</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Weak check accepts forgery as:"</span><span class="p">,</span> <span class="n">verify_weak</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">key</span><span class="p">)[</span><span class="s2">"sub"</span><span class="p">])</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">verify</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s2">"shop"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Fixed check rejects it:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Genuine token still works:"</span><span class="p">,</span> <span class="n">verify</span><span class="p">(</span><span class="n">issue</span><span class="p">(</span><span class="n">claims</span><span class="p">,</span> <span class="n">key</span><span class="p">),</span> <span class="n">key</span><span class="p">,</span> <span class="s2">"shop"</span><span class="p">)[</span><span class="s2">"sub"</span><span class="p">])</span>
+</pre></div>
+</details>
+<h3>7. Authorization code interception</h3>
+<p><strong>Attack:</strong> a malicious app on the same phone catches the OAuth redirect and redeems the code first.</p>
+<p><strong>Defence:</strong> PKCE ties the code to a secret held by the app that started the login. Match redirect addresses exactly.</p>
+<details open><summary>Code: pkce.py</summary><div class="code"><pre><span></span><span class="sd">"""Threat 7: a stolen OAuth authorization code, and PKCE (RFC 7636)."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">challenge_for</span><span class="p">(</span><span class="n">verifier</span><span class="p">):</span>
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">verifier</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">base64</span><span class="o">.</span><span class="n">urlsafe_b64encode</span><span class="p">(</span><span class="n">digest</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="sa">b</span><span class="s2">"="</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AuthorizationServer</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">require_pkce</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">require_pkce</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">codes</span> <span class="o">=</span> <span class="n">require_pkce</span><span class="p">,</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">authorize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">challenge</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">require_pkce</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">challenge</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"code_challenge required"</span><span class="p">)</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">codes</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">challenge</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">code</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">redeem</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">verifier</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+        <span class="n">user</span><span class="p">,</span> <span class="n">challenge</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">codes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>  <span class="c1"># single use</span>
+        <span class="k">if</span> <span class="n">user</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">challenge</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">challenge_for</span><span class="p">(</span><span class="n">verifier</span><span class="p">),</span> <span class="n">challenge</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"access token for </span><span class="si">{</span><span class="n">user</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">weak</span> <span class="o">=</span> <span class="n">AuthorizationServer</span><span class="p">(</span><span class="n">require_pkce</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Without PKCE, thief gets:"</span><span class="p">,</span> <span class="n">weak</span><span class="o">.</span><span class="n">redeem</span><span class="p">(</span><span class="n">weak</span><span class="o">.</span><span class="n">authorize</span><span class="p">(</span><span class="s2">"ana"</span><span class="p">)))</span>
+    <span class="n">server</span> <span class="o">=</span> <span class="n">AuthorizationServer</span><span class="p">(</span><span class="n">require_pkce</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">verifier</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>  <span class="c1"># never leaves the real app until redemption</span>
+    <span class="n">stolen</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">authorize</span><span class="p">(</span><span class="s2">"ana"</span><span class="p">,</span> <span class="n">challenge_for</span><span class="p">(</span><span class="n">verifier</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"With PKCE, thief gets:   "</span><span class="p">,</span> <span class="n">server</span><span class="o">.</span><span class="n">redeem</span><span class="p">(</span><span class="n">stolen</span><span class="p">,</span> <span class="s2">"a guess"</span><span class="p">))</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">authorize</span><span class="p">(</span><span class="s2">"ana"</span><span class="p">,</span> <span class="n">challenge_for</span><span class="p">(</span><span class="n">verifier</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"With PKCE, real app gets:"</span><span class="p">,</span> <span class="n">server</span><span class="o">.</span><span class="n">redeem</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">verifier</span><span class="p">))</span>
+</pre></div>
+</details>
+<h3>8. Phishing and relay</h3>
+<p><strong>Attack:</strong> a lookalike site passes everything the user types to the real site, including one-time codes.</p>
+<p><strong>Defence:</strong> passkeys or security keys. The browser includes the real origin in what gets signed, so the proof fails elsewhere.</p>
+<details open><summary>Code: passkey_origin.py</summary><div class="code"><pre><span></span><span class="sd">"""Threat 8: phishing. A simplified model of WebAuthn, not an implementation.</span>
+
+<span class="sd">Real authenticators also scope keys to a site, so a lookalike normally cannot</span>
+<span class="sd">request a signature at all. This model shows the server's check on its own.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">cryptography.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvalidSignature</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cryptography.hazmat.primitives.asymmetric.ed25519</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ed25519PrivateKey</span>
+
+<span class="n">REAL</span><span class="p">,</span> <span class="n">FAKE</span> <span class="o">=</span> <span class="s2">"https://bank.example"</span><span class="p">,</span> <span class="s2">"https://bank-login.example"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Device</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_private</span> <span class="o">=</span> <span class="n">Ed25519PrivateKey</span><span class="o">.</span><span class="n">generate</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">public</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_private</span><span class="o">.</span><span class="n">public_key</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">sign_in</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">browser_origin</span><span class="p">,</span> <span class="n">challenge</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The browser fills in the origin; neither page nor user can alter it."""</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"origin"</span><span class="p">:</span> <span class="n">browser_origin</span><span class="p">,</span> <span class="s2">"challenge"</span><span class="p">:</span> <span class="n">challenge</span><span class="p">})</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">data</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_private</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Bank</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">public_key</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">public_key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending</span> <span class="o">=</span> <span class="n">public_key</span><span class="p">,</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">challenge</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_urlsafe</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">signature</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">public_key</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="n">signature</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">InvalidSignature</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">signed</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">signed</span><span class="p">[</span><span class="s2">"challenge"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pending</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">signed</span><span class="p">[</span><span class="s2">"challenge"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">signed</span><span class="p">[</span><span class="s2">"origin"</span><span class="p">]</span> <span class="o">==</span> <span class="n">REAL</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="n">Device</span><span class="p">()</span>
+    <span class="n">bank</span> <span class="o">=</span> <span class="n">Bank</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">public</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Real site:       "</span><span class="p">,</span> <span class="n">bank</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="o">*</span><span class="n">device</span><span class="o">.</span><span class="n">sign_in</span><span class="p">(</span><span class="n">REAL</span><span class="p">,</span> <span class="n">bank</span><span class="o">.</span><span class="n">challenge</span><span class="p">())))</span>
+    <span class="c1"># The fake site fetches a genuine challenge and relays the victim's answer.</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Phishing relay:  "</span><span class="p">,</span> <span class="n">bank</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="o">*</span><span class="n">device</span><span class="o">.</span><span class="n">sign_in</span><span class="p">(</span><span class="n">FAKE</span><span class="p">,</span> <span class="n">bank</span><span class="o">.</span><span class="n">challenge</span><span class="p">())))</span>
+    <span class="n">data</span><span class="p">,</span> <span class="n">signature</span> <span class="o">=</span> <span class="n">device</span><span class="o">.</span><span class="n">sign_in</span><span class="p">(</span><span class="n">FAKE</span><span class="p">,</span> <span class="n">bank</span><span class="o">.</span><span class="n">challenge</span><span class="p">())</span>
+    <span class="n">edited</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">FAKE</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">REAL</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Relay, edited:   "</span><span class="p">,</span> <span class="n">bank</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">edited</span><span class="p">,</span> <span class="n">signature</span><span class="p">))</span>
+</pre></div>
+</details>
+<h3>Threats that code alone does not fix</h3>
+<ul>
+<li><strong>Push fatigue:</strong> repeated prompts until someone taps "approve". Use number matching or passkeys.</li>
+<li><strong>SIM swapping:</strong> the attacker takes over a phone number and receives SMS codes. Avoid SMS for valuable accounts.</li>
+<li><strong>Help-desk impersonation:</strong> someone talks support into a reset. Require strong identity checks for recovery.</li>
+</ul>
+<h3>Summary</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Password</th>
+<th>Password + TOTP</th>
+<th>Passkey</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reused password</td>
+<td>Exposed</td>
+<td>Mostly protected</td>
+<td>Protected</td>
+</tr>
+<tr>
+<td>Server database stolen</td>
+<td>Hash can be attacked</td>
+<td>TOTP secrets are at risk too</td>
+<td>Only public keys leak</td>
+</tr>
+<tr>
+<td>Live phishing relay</td>
+<td>Exposed</td>
+<td>Exposed</td>
+<td>Protected</td>
+</tr>
+<tr>
+<td>Session stolen after login</td>
+<td>Exposed</td>
+<td>Exposed</td>
+<td>Exposed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row matters: no login method protects a session that is stolen afterwards.</p><h2 id="04-exercises">Lesson 4: Exercises</h2>
+<ol>
+<li><strong>Hashing.</strong> In <code>password_storage.py</code>, give two users the same password. Compare their weak and strong records. What does an attacker learn from each?</li>
+<li><strong>Throttling.</strong> <code>login_throttle.py</code> limits by account only. How could an attacker with one common password get around it?</li>
+<li><strong>Codes.</strong> In <code>totp.py</code>, set <code>window=10</code>. What becomes easier for users, and for attackers?</li>
+<li><strong>Tokens.</strong> Add an issuer (<code>iss</code>) check to <code>verify</code> in <code>signed_tokens.py</code>, with a test that rejects the wrong issuer.</li>
+<li><strong>Design.</strong> A clinic's staff log in with a password and an SMS code. Name the two threats you would address first, and your replacement.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>The weak records are identical, so the attacker sees that the users share a password and cracks both at once. The strong records differ because each has its own salt.</li>
+<li>Try that one password against many accounts, known as password spraying. Also limit by source and watch the overall failure rate.</li>
+<li>Users with inaccurate clocks succeed more often. Attackers get more valid codes per guess, and a stolen code stays useful for longer.</li>
+<li>Compare <code>claims.get("iss")</code> with a value set on the server, and raise <code>ValueError</code> if it differs.</li>
+<li>A strong answer is phishing and SIM swapping, replaced by passkeys or security keys, with a recovery process that is equally strict.</li>
+</ol>
+</details></main></body></html>

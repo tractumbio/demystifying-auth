@@ -2,7 +2,12 @@
 
 A short course on how systems check who you are: where each method came from, the
 principles that outlast the methods, and the attacks that forced each change.
-Every threat has code that shows the weak version failing and the fixed version holding.
+Every threat has a runnable example, and most show a weak version next to the fixed one.
+
+## Read it as one page
+
+Download [`course.html`](course.html) and open it in a browser. It works offline and includes all the code.
+After editing a lesson or example, rebuild it with `pip install markdown pygments && python build_html.py`.
 
 ## Lessons
 
