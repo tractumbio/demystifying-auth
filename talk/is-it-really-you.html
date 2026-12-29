@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is it really you?</title>
+<style>
+:root{--u:min(1vw,1.7778vh);--ink:#14213a;--paper:#f3f5f7;--sun:#ffc83d;color-scheme:light}
+@media (orientation:portrait){:root{--u:min(1.7vw,1.2vh)}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--ink);color:var(--ink);overflow:hidden}
+.slide{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;padding:calc(var(--u)*6) calc(var(--u)*9);background:var(--paper)}
+.slide.on{display:flex}
+.slide p.big{font-size:calc(var(--u)*5.4);line-height:1.14;font-weight:600;letter-spacing:-.015em;max-width:15.5em;text-wrap:balance}
+.situation{background:var(--ink);color:#fff}
+.principle{background:var(--sun)}
+.principle .n{font-size:calc(var(--u)*9);font-weight:700;line-height:1;margin-bottom:calc(var(--u)*2)}
+.principle p.big{font-size:calc(var(--u)*6.4);font-weight:700}
+.laptop{align-items:center;text-align:center;gap:calc(var(--u)*3)}
+.laptop p.big{font-size:calc(var(--u)*4.4)}
+.machine{width:calc(var(--u)*46)}
+.screen{height:calc(var(--u)*27);background:var(--ink);color:#fff;border:calc(var(--u)*.9) solid #2c3b57;border-radius:calc(var(--u)*1.4) calc(var(--u)*1.4) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*2.1);line-height:1.3;padding:calc(var(--u)*2)}
+.base{height:calc(var(--u)*1.7);margin:0 calc(var(--u)*-4);background:#a9b4c3;border-radius:0 0 calc(var(--u)*1.7) calc(var(--u)*1.7)}
+.row span:last-child{white-space:nowrap}
+.row{width:92%;display:flex;justify-content:space-between;gap:1em;border-bottom:1px solid #4a5a78;padding-bottom:.45em;text-align:left}
+.field{width:62%;background:#fff;color:var(--ink);border-radius:calc(var(--u)*.5);padding:.45em .7em;text-align:left}
+.ask{font-size:calc(var(--u)*3.6);font-weight:700;color:var(--sun)}
+.recap ol{list-style:none;padding:0;font-size:calc(var(--u)*3.1);line-height:1.25;font-weight:600}
+.recap li{padding-left:1.5em;text-indent:-1.5em;margin:.38em 0}
+.recap li b{display:inline-block;width:1.5em;text-indent:0}
+#count{position:fixed;right:calc(var(--u)*2.5);bottom:calc(var(--u)*1.8);font-size:max(12px,calc(var(--u)*1.3));mix-blend-mode:difference;color:#fff}
+body.notes{background:#fff;overflow:auto;padding:28px;font-size:22px;line-height:1.5}
+.notes h1{font-size:28px;line-height:1.25;margin-bottom:16px}
+.notes p{max-width:34em;margin-bottom:14px}
+.notes .next{border-top:1px solid #c5cdd8;padding-top:14px;font-size:18px}
+.notes button{font:inherit;font-size:18px;padding:8px 18px;margin:0 8px 18px 0}
+@media print{@page{size:13.333in 7.5in;margin:0}:root{--u:.13333in}
+ html,body{height:auto}body{overflow:visible}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .slide{display:flex;position:relative;inset:auto;width:13.333in;height:7.5in;break-after:page;break-inside:avoid}.slide:last-of-type{break-after:auto}#count{display:none}}
+</style>
+</head>
+<body>
+<script>
+// EDIT HERE. One entry is one slide: text is what the audience sees, notes are for you.
+const rows = (...r) => r.map(([a, b]) => `<div class="row"><span>${a}</span><span>${b}</span></div>`).join("");
+const slides = [
+ {type:"laptop", text:"This is my laptop.", screen:"",
+  notes:"Hold up your real laptop. “This is my laptop. It’s worth maybe a thousand pounds. What it opens is worth a lot more.” Change the price to suit yours."},
+ {type:"laptop", text:"It opens my private files.", screen:rows(["Passport scan","PDF"],["Family photos","Folder"],["Tax return","PDF"]),
+  notes:"“It’s the gateway to my private files.” Keep these next few slides quick."},
+ {type:"laptop", text:"It opens my bank.", screen:rows(["Current account","••••"],["Savings","••••"],["Pay someone new","→"]),
+  notes:"“My bank details.”"},
+ {type:"laptop", text:"It opens our clients’ sensitive information.", screen:rows(["Client contracts","Confidential"],["Staff records","Confidential"],["Unannounced plans","Confidential"]),
+  notes:"“And because it’s a work computer, our clients’ sensitive information. Which isn’t even mine to lose.” Slow down here. This is the serious one."},
+ {type:"laptop", text:"And, most important of all…", screen:rows(["is it normal to talk to your laptop","Search"],["how to look busy in a meeting","Search"],["“be honest, was my email rude?”","AI chat"]),
+  notes:"“…my Google history. And my chats with AI bots.” Pause for the laugh. Then: “You laughed, but some of you just thought about what’s in yours.”"},
+ {type:"laptop", text:"How does it know?", screen:'<div class="ask">Is it really you?</div><div class="field">your.name</div><div class="field">••••••••</div>',
+  notes:"Open the lid and show the login screen. Restart beforehand so no notifications or client names appear. “All that stands between a stranger and everything I just listed is one moment, when this machine asks: is it really you? How does it know?”"},
+
+ {type:"situation", text:"A caller says they are your client’s CFO.",
+  notes:"“They know the CFO’s name, the project name, and they’re in a hurry. What do you actually know about them?” Answer: only what they said."},
+ {type:"principle", n:1, text:"Claiming is not proving.",
+  notes:"A name, a username or a caller ID is a claim. Authentication is the test of that claim. Names are easy to find, so knowing one proves nothing. Point back to the laptop: the username is the claim, and the next box asks for proof."},
+ {type:"question", text:"When did you last accept a claim as proof?",
+  notes:"Give people 30 seconds with a neighbour. Common answers: an email display name, a visitor badge, a familiar logo, a confident voice."},
+
+ {type:"situation", text:"A login asks for your password, then your mother’s maiden name.",
+  notes:"“Two questions. Is that twice as safe?”"},
+ {type:"principle", n:2, text:"Two proofs of the same kind are barely better than one.",
+  notes:"There are three kinds: something you know, something you have, something you are. A password and a security question are both things you know, so one trick can get both. Different kinds force an attacker to succeed in different ways."},
+ {type:"question", text:"Your phone and your fingerprint: which kind is each?",
+  notes:"The phone is something you have. The fingerprint is something you are. Extra point if someone asks: a fingerprint can’t be changed if it is copied, which is why it is usually used only to unlock your own device."},
+
+ {type:"situation", text:"You join the client’s wifi. Should you now be able to open their files?",
+  notes:"Pick up the laptop again. “If someone gets on your wifi, are they in your computer too?” Not automatically. They’re on the same network, but the computer is a separate lock."},
+ {type:"principle", n:3, text:"Getting in is not permission for everything.",
+  notes:"Authentication says who you are. Authorization says what you may do. Each boundary needs its own check. If passing the first door opens every door, one mistake exposes everything."},
+ {type:"question", text:"Where does one login open more than it should?",
+  notes:"Prompt: shared drives, old project folders, admin rights nobody removed. Ask for types of example, not real client details."},
+
+ {type:"situation", text:"A company stores everyone’s passwords. One night, the list is copied.",
+  notes:"“Nobody in this room did anything wrong. Whose problem is it now?” Everyone who used that password anywhere else."},
+ {type:"principle", n:4, text:"The safest secret is one you never hand over.",
+  notes:"When you type a password, you give your secret to the other side and trust them with it. With a passkey, your device proves it holds a secret without sending it. The service keeps only a public key, which can’t be used to log in as you. This is the principle behind “passwordless”."},
+ {type:"question", text:"How many places are holding a secret of yours?",
+  notes:"Let the number sink in. Most people can’t count them. That is the point."},
+
+ {type:"situation", text:"“I’m from IT. Just read me the code on your phone.”",
+  notes:"Act it out in a friendly, slightly rushed voice. “The code is real. Your phone is real. So what’s wrong?”"},
+ {type:"principle", n:5, text:"A proof should work in one place, at one moment.",
+  notes:"A code expires, so it is tied to a moment. But it isn’t tied to a place: it works for whoever types it. That is why it can be phished. A passkey is tied to the genuine website, so it doesn’t work on a lookalike."},
+ {type:"question", text:"What would make that code useless to the caller?",
+  notes:"Looking for: if it only worked from my device, or only on the real site. If someone says “if it expired faster”, ask how fast the caller can type."},
+
+ {type:"situation", text:"The login is excellent. The help desk will reset it for anyone who sounds upset.",
+  notes:"“Which one would you attack?”"},
+ {type:"principle", n:6, text:"You are only as safe as the easiest way in.",
+  notes:"Attackers choose the door, not us. Recovery, exceptions and old systems are all ways in. Resetting a login is a login, so it deserves the same proof. This isn’t about blaming the help desk: they need a process that lets them say no."},
+ {type:"question", text:"If you forgot everything today, how would you get back in?",
+  notes:"Then: “Could someone else do exactly the same, pretending to be you?”"},
+
+ {type:"situation", text:"You left the project in March. Your account didn’t.",
+  notes:"Hold up the laptop: “One day I hand this back. Does everything it opened close behind me?”"},
+ {type:"principle", n:7, text:"Trust should have an end date.",
+  notes:"Proof was true when it was given. People move, projects end, devices get lost. Access needs an owner, a reason and an expiry. An unused account is a door nobody is watching."},
+ {type:"question", text:"What can you still open that you no longer need?",
+  notes:"Ask people to write down one thing and deal with it this week, following company policy."},
+
+ {type:"recap", list:["Claiming is not proving.","Two of a kind is barely better than one.","Getting in is not permission for everything.","The safest secret is never handed over.","One place, one moment.","The easiest way in sets your safety.","Trust should have an end date."],
+  notes:"Don’t read the list. Ask: “Which one will you notice first when you’re back at your desk?”"},
+ {type:"laptop", text:"Now you know what it’s really asking.", screen:'<div class="ask">Is it really you?</div>',
+  notes:"Pick up the laptop one last time and close the lid. “And please, nobody look at my Google history.” Point people to the official security policy and the right contact for questions."}
+];
+
+const isNotes = location.search === "?notes";
+const label = s => s.text || "Recap";
+let at = 0, peer = isNotes ? window.opener : null;
+const clamp = i => Math.max(0, Math.min(slides.length - 1, i));
+
+if (!isNotes) {
+  document.body.insertAdjacentHTML("beforeend", slides.map(s => {
+    const big = `<p class="big">${s.text}</p>`;
+    const inner = s.type === "laptop" ? `<div class="machine" aria-hidden="true"><div class="screen">${s.screen}</div><div class="base"></div></div>${big}`
+      : s.type === "principle" ? `<div class="n">${s.n}</div>${big}`
+      : s.type === "recap" ? `<ol>${s.list.map((t, i) => `<li><b>${i + 1}</b>${t}</li>`).join("")}</ol>` : big;
+    return `<section class="slide ${s.type}">${inner}</section>`;
+  }).join("") + '<div id="count"></div>');
+  at = clamp((parseInt(location.hash.slice(1), 10) || 1) - 1);
+} else {
+  document.body.className = "notes";
+  document.title = "Speaker notes";
+  document.body.insertAdjacentHTML("beforeend", '<button id="b">Back</button><button id="f">Next</button><main id="m"></main>');
+  document.getElementById("b").onclick = () => go(at - 1);
+  document.getElementById("f").onclick = () => go(at + 1);
+}
+function show(i) {
+  at = clamp(i);
+  if (isNotes) {
+    const next = slides[at + 1];
+    document.getElementById("m").innerHTML = `<h1>${at + 1}/${slides.length}: ${label(slides[at])}</h1><p>${slides[at].notes}</p><p class="next">Next: ${next ? label(next) : "End"}</p>`;
+  } else {
+    document.querySelectorAll(".slide").forEach((el, n) => el.classList.toggle("on", n === at));
+    document.getElementById("count").textContent = `${at + 1}/${slides.length}`;
+    history.replaceState(null, "", "#" + (at + 1));
+  }
+}
+function tell() { if (peer && !peer.closed) peer.postMessage({slide: at}, "*"); }
+function go(i) { show(i); tell(); }
+addEventListener("message", e => {
+  if (!peer || e.source !== peer || !e.data) return;
+  if (e.data.ready) tell(); else if (Number.isInteger(e.data.slide)) show(e.data.slide);
+});
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
+  if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(at + 1); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(at - 1); }
+  else if (e.key === "Home") go(0);
+  else if (e.key === "End") go(slides.length - 1);
+  else if (isNotes) return;
+  else if (e.key.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (e.key.toLowerCase() === "n") peer = open(location.href.split(/[?#]/)[0] + "?notes", "notes", "width=760,height=620");
+});
+if (!isNotes) {
+  let x = null, swiped = false;
+  addEventListener("touchstart", e => { x = e.touches[0].clientX; swiped = false; }, {passive: true});
+  addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - x; if (Math.abs(d) > 40) { swiped = true; go(at + (d < 0 ? 1 : -1)); } });
+  addEventListener("click", e => { if (swiped) { swiped = false; return; } go(at + (e.clientX < innerWidth / 3 ? -1 : 1)); });
+  addEventListener("hashchange", () => go((parseInt(location.hash.slice(1), 10) || 1) - 1));
+}
+show(at);
+if (isNotes && peer) peer.postMessage({ready: true}, "*");
+</script>
+</body>
+</html>
