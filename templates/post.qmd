@@ -1,0 +1,39 @@
+---
+# Standard Tractum Bio post. House format (brand header, logo, light theme,
+# left TOC, collapsible code) is inherited from _quarto.yml. Set only what is
+# specific to this piece.
+title: "Post title"
+subtitle: "One line that says what it is"
+author:
+  name: "Dr. Adrian Cioanca"
+  email: adrian@tractumbio.com
+  url: "https://tractumbio.com"
+  affiliations:
+    - name: Tractum Bio
+      city: Canberra
+      country: Australia
+      url: "https://tractumbio.com"
+date: today
+date-format: long
+# jupyter: python3        # uncomment if the post runs live code cells
+---
+
+::: {.brand-links}
+[tractumbio.com](https://tractumbio.com) · [LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio) · [adrian@tractumbio.com](mailto:adrian@tractumbio.com)
+:::
+
+Opening paragraph: the hook, in plain words.
+
+## First section
+
+Prose. Keep sentences short.
+
+```{python}
+#| code-summary: "Show the code"
+# A live code cell: its output is computed when the page is built.
+1 + 1
+```
+
+## Takeaway
+
+Close with the one idea to remember.

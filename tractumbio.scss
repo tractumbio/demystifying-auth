@@ -1,0 +1,85 @@
+/*-- scss:defaults --*/
+// tractumbio brand palette (matches talk/deck.html and course.html)
+$navy:        #0E2038;
+$navy-2:      #183553;
+$blue:        #2463A7;
+$teal:        #22716C;
+$amber:       #8F6414;
+$offwhite:    #F9FBF8;
+$ink:         #33414C;
+$rule:        #DFE6EC;
+$code-bg:     #F4F8FC;
+$panel:       #EEF3F8;
+
+$body-bg:                 $offwhite;
+$body-color:              $ink;
+$primary:                 $blue;
+$link-color:              $blue;
+$font-family-sans-serif:  system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+$font-family-monospace:   ui-monospace, Menlo, Consolas, monospace;
+$headings-color:          $navy;
+$headings-font-weight:    700;
+$toc-color:               $blue;
+$font-size-root:          18px;
+$line-height-base:        1.65;
+$paragraph-margin-bottom: 1.15rem;
+
+/*-- scss:rules --*/
+// Brand header: the wordmark, centred, above the title
+.brand-header { text-align: center; margin: 1.6rem 0 0.4rem; }
+.brand-logo { height: 64px; width: auto; }
+
+// Byline links strip, just under the title block
+.brand-links {
+  font-size: .9rem;
+  color: lighten($ink, 20%);
+  margin: -0.4rem 0 2rem;
+  a { color: $blue; }
+  a:hover { color: $navy; }
+}
+
+.title { font-weight: 800; letter-spacing: -0.015em; }
+h1, .title { color: $navy; text-wrap: balance; }
+h2 { margin-top: 2.6rem; padding-top: 1rem; border-top: 2px solid $blue; letter-spacing: -0.01em; }
+h3 { color: $navy-2; }
+
+// Collapsible-code affordance: quiet, on-brand
+details.code-fold > summary { color: $blue; font-weight: 600; font-size: .9rem; }
+.sourceCode { font-size: .86rem; }
+
+// Readable measure and rhythm: justified body with hyphenation
+p, li { line-height: 1.65; }
+p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+// Don't justify things where it looks wrong
+.brand-links, figcaption, .quarto-title-block p, blockquote p { text-align: left; hyphens: manual; }
+
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+// Code blocks, matching course.html
+pre, div.sourceCode {
+  background: $code-bg !important;
+  border: 1px solid $rule;
+  border-radius: 6px;
+}
+code:not(.sourceCode) { background: $panel; padding: 1px 4px; border-radius: 3px; }
+
+// Tables
+table { font-size: .95rem; }
+thead th { background: $panel; }
+th, td { border-bottom: 1px solid $rule; }
+
+// Blockquotes: the recurring questions, in brand teal
+blockquote {
+  border-left: 4px solid $teal;
+  color: $navy;
+  font-weight: 600;
+}
+
+// The ethics gate (callout-warning) gets the brand amber rule
+div.callout-warning.callout { border-left-color: $amber; }

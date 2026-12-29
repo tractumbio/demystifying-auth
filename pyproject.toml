@@ -1,0 +1,30 @@
+[project]
+name = "passwords-to-passkeys"
+version = "0.1.0"
+description = "A hands-on course and talk on how systems check who you are, from passwords to passkeys."
+requires-python = ">=3.10"
+dependencies = [
+    # Runtime for the passkey example
+    "cryptography>=42",
+    # Building course.html from the markdown lessons
+    "markdown>=3.6",
+    "pygments>=2.17",
+]
+
+[project.optional-dependencies]
+# Executable show-and-tell: `quarto render` drives these through Jupyter.
+notebook = [
+    "jupyter",
+    "ipykernel",
+    "nbclient",
+    "nbformat",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# This is a scripts-and-lessons repo, not an importable package.
+[tool.setuptools]
+packages = []
+py-modules = []

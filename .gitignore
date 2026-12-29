@@ -1,3 +1,13 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Python venv is already ignored above
+.local/
+*.egg-info/
+
+# Quarto build artifacts (publish regenerates these)
+/.quarto/
+/_site/
+
+**/*.quarto_ipynb

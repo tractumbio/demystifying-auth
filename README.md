@@ -45,3 +45,30 @@ python -m unittest discover -s tests    # check them all
 The examples run entirely in memory against made-up accounts. They are teaching models,
 not libraries: in production use a maintained authentication library or provider. Test only
 systems you own or have written permission to test.
+
+## Show-and-tell (Quarto)
+
+`show-and-tell.qmd` is the talk companion: prose, typeset maths, and live code
+cells whose numbers and outputs are computed when the page is built. It renders
+to a static site in `_site/`, ready for any static host.
+
+One-time setup (per machine):
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -e '.[notebook]'       # Jupyter engine, from pyproject.toml
+# Quarto CLI: https://quarto.org/docs/get-started/  (v1.5+)
+```
+
+Render and publish:
+
+```bash
+quarto render                      # builds _site/ (uses cached results in _freeze/)
+quarto publish gh-pages            # GitHub Pages, or:
+quarto publish netlify             # Netlify, or:
+# any other static host: deploy the contents of _site/
+```
+
+Committed `_freeze/` holds the executed cell outputs, so a publish or CI build
+reproduces the page without the Python venv. Delete `_freeze/` and re-render to
+refresh the numbers. Brand styling is in `tractumbio.scss`.

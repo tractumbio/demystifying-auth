@@ -1,0 +1,37 @@
+project:
+  type: default
+  output-dir: _site
+  render:
+    - show-and-tell.qmd
+  resources:
+    - assets/favicon.svg
+
+# Executed cell outputs are cached in _freeze/ and committed, so a publish or a
+# CI build reproduces the page without needing the Python venv (or the GPU the
+# crack ran on). Delete _freeze/ and re-render to refresh.
+execute:
+  freeze: auto
+  echo: false      # inline cells show their output only; code is gathered per section
+  warning: false
+
+# House format inherited by every .qmd in this project. Individual docs only
+# need title/subtitle/author; see templates/post.qmd for the standard skeleton.
+format:
+  html:
+    theme: [cosmo, tractumbio.scss]
+    toc: true
+    toc-location: left
+    toc-title: "On this page"
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    smooth-scroll: true
+    anchor-sections: true
+    link-external-newwindow: true
+    fig-cap-location: bottom
+    backgroundcolor: "#F9FBF8"
+    include-in-header: _head.html
+    include-before-body: _brand-header.html
+    grid:
+      body-width: 920px

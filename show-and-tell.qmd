@@ -1,0 +1,307 @@
+---
+title: "How does it actually know it's you?"
+subtitle: "A show-and-tell about authentication. Part one: wifi."
+author:
+  name: "Dr. Adrian Cioanca"
+  email: adrian@tractumbio.com
+  url: "https://tractumbio.com"
+  affiliations:
+    - name: Tractum Bio
+      city: Canberra
+      country: Australia
+      url: "https://tractumbio.com"
+date: today
+date-format: long
+jupyter: python3
+---
+
+::: brand-links
+[tractumbio.com](https://tractumbio.com) · [LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio) · [adrian\@tractumbio.com](mailto:adrian@tractumbio.com)
+:::
+
+Hacking has been in the news a lot lately. Woolworths is the one that caught my eye, another big retailer, another headline about customer data getting out. Every few weeks it's someone else. We've all got a dozen accounts tied to our real lives, and the thing standing between a stranger and all of it is one moment: a login screen asking *"is it really you?"*
+
+So I started wondering how that question actually gets answered. Not the marketing version, the real one, underneath.
+
+Here's my angle. I've spent years doing data science, the fancy stats, the modelling, the clean notebooks. These days, as a data and AI consultant, I'm much closer to delivery, and that changes things. Being able to *use* auth isn't enough. It has to be embedded in the work from the start, not bolted on at the end.
+
+Integrating the auth pipeline into a build is one thing, and honestly the easier thing: the hyperscalers have teams and ready-made pipelines to help you there. What nagged at me was the layer underneath. My knowledge of the math, the cryptography and the mechanics had gone rusty. So I did a bit of a dive.
+
+This is me sharing what I found. **I'm not an expert.** I'm someone who felt he needed to know how it actually works, and wrote it down.
+
+The format for each topic is the same:
+
+1.  **The idea**, in plain words.
+2.  **The math**, a quick look at why it works.
+3.  **The code**, a short script that does it, and then tries to break it.
+
+The passwords in the code are made up. Not yours. This page is a Quarto document: every number and every output below is computed when the page is built, not pasted in.
+
+## The question never changes
+
+The lock keeps changing. First it was just a word, a password. Then a word plus a code texted to your phone (that's MFA). Then a fingerprint, or your face. And once you're *in*, there are more doors: email, wifi, the bank, each with its own lock.
+
+But every one of them, old or new, is asking the same thing:
+
+> **Are you allowed to come in?**
+
+That's the whole game. Everything below is just better and better ways to answer it.
+
+## Story one: wifi
+
+I started with wifi because it asks the simplest version of the question.
+
+Your home wifi has exactly one thing it wants to know: **do you know the password?** Notice what it *doesn't* ask, who you are. You, a guest, the neighbour you gave it to two years ago: same password, same answer, come in.
+
+Which sounds easy to build. Except wifi is radio. It goes through the wall and into the street. If your laptop just *said* the password out loud, everyone nearby would have it.
+
+So here's the real problem wifi has to solve:
+
+> **Prove you know the password, without ever saying it.**
+
+That turns out to be a lovely puzzle, and the answer has two generations: WPA2 and WPA3.
+
+### How WPA2 works
+
+For illustration, say my modem is called `Adrian` and its password is `adrian1811`. When my laptop connects, it has to prove it knows that password *without sending it*. Wifi is radio: it spills out into the street, so anything said out loud is public.
+
+Here is what happens when I connect. My laptop and the modem have each already turned the password into the *same* secret key, so neither has to send it:
+
+```{mermaid}
+%%| label: fig-wpa2-handshake
+%%| fig-cap: "Connecting to my modem. Only random numbers and a tag cross the air."
+sequenceDiagram
+    autonumber
+    participant Y as My laptop
+    participant R as Modem (Adrian)
+    Note over Y,R: adrian1811 + Adrian → the same secret key on both sides
+    R->>Y: a fresh random number
+    Note right of Y: mix the key with both randoms,<br/>then fingerprint it into a tag
+    Y->>R: my random number + the tag
+    Note left of R: mix the same way, recompute<br/>the tag, and compare
+    R-->>Y: tags match → I'm in
+```
+
+The password is in none of those messages. Only two random numbers and a short **tag** cross the air, and the tag is useless next time because the random number changes.
+
+So why can't someone listening just work the tag back to the password? Because the key comes from a **scramble**: a one-way step that turns a password into a number you can't reverse. Here it is in miniature, a baby scramble that folds a word into a three-digit number:
+
+```{python}
+#| echo: true
+def toy_scramble(word):
+    n = 7
+    for letter in word:
+        n = (n * 131 + ord(letter)) % 1000   # fold each letter in
+    return n
+
+for word in ["adrian1811", "adrian1911", "adrian1811"]:
+    print(f"{word}  ->  {toy_scramble(word)}")
+```
+
+Same word, same number; change one character and it is unrelated; and there is no way back from the number to the word. The real scramble is the same idea, only bigger and deliberately slow. For `adrian1811` on `Adrian` it gives one 77-digit number:
+
+```{python}
+import hashlib
+
+key = hashlib.pbkdf2_hmac("sha1", b"adrian1811", b"Adrian", 4096, 32)
+print("password : adrian1811")
+print("jumble   :", key.hex())
+print("number   :", int.from_bytes(key, "big"))
+```
+
+That number is the key. The tag my laptop sends is just the key fingerprinted with the two randoms, and a fingerprint is one-way too. So nothing in the whole exchange can be run backwards. That is WPA2. (The two one-way tools have proper names, if you ever want them: the scramble is *PBKDF2*, the fingerprint an *HMAC*.)
+
+### Breaking the password
+
+Since nothing in that exchange can be reversed, the only way in is to **guess**, as fast as your computer allows.
+
+The obvious move is to try passwords at the modem itself. That gets you nowhere: every attempt is a slow round-trip, and the modem can lock you out. A 12-character passphrase this way would take roughly $3\times10^{15}$ years. Nobody does it. Here is [`wpa2_online_guess.py`](examples/wpa2_online_guess.py) trying it:
+
+```{python}
+import subprocess
+print(subprocess.run(["python3", "examples/wpa2_online_guess.py"],
+                     capture_output=True, text=True).stdout)
+```
+
+So attackers change the game. They stop talking to the router:
+
+1.  **Scan** for networks nearby.
+2.  **Deauth**, knock a device off for a second, so it reconnects.
+3.  **Listen**, and catch that reconnect handshake (four packets).
+4.  Now they have the **tag**, not the password.
+5.  **Guess offline**, on their own machine, millions of tries a second.
+
+#### The same steps, with the real tools
+
+For a target I used `GOAT_5G_EXT`, a little range extender I plugged in just for the demo, so the only network in the room is my own. The standard kit for the first steps is the **aircrack-ng** suite, and each tool maps onto a step above:
+
+- **`airodump-ng`** listens on the air and lists the networks nearby and the devices on them. That's the scan.
+- **`aireplay-ng`** sends the deauth: one "you're disconnected" frame that bumps a device off for a second, so it reconnects.
+- **`airodump-ng`** again catches that reconnect, the four-packet handshake, and writes it to a file.
+- **`aircrack-ng`**, or **hashcat**, takes that file away and does the offline guessing.
+
+Here is what `airodump-ng` shows while it listens:
+
+![airodump-ng listing nearby networks, my own highlighted](talk/img/airodump-scan.png)
+
+Every row is a network in range. `BSSID` is the router's own hardware address, `PWR` is how strong the signal is (closer to zero means closer to you), `CH` is its channel, `ENC`/`CIPHER`/`AUTH` describe the lock, and `ESSID` is the name you'd recognise. I find my own, `Adrian`, and note its channel. (That screen is airodump's layout over my real scan; as the next part shows, this laptop can't actually run it live.)
+
+With the target picked, the next step is to knock one of my own devices off `Adrian` for a second so it reconnects, then catch that reconnect handshake.
+
+The scan and the deauth are the easy part. The capture is where it got interesting, and it comes down to the wifi card. Normally your card does one job: it talks to your router. But some cards can also just sit and listen to everything in the air, and that listening mode is what this step needs. My MacBook's M1 card can't do it, so on this laptop the capture won't run at all.
+
+That sounds like a safeguard. It isn't. A card that can listen is a commodity: anyone with bad intent can buy a small USB wifi adapter for under \$50 AUD, plug it in, and the capture works. The hardware was never the hard part.
+
+So here is what I actually did. I turned my phone into a hotspot, called it `Adrian`, and set the password to `adrian1811`. With no card that could listen, I couldn't pull the handshake out of the air on this laptop. So I took the next honest step: it's my own network and I know the password, so I rebuilt a valid handshake from its own values and wrote it in the exact format the cracking tools expect. Then I ran the real attack against that file.
+
+`hashcat` took it, guessed `adrian` followed by four digits, and on the M1's own GPU it came straight back with `adrian1811`. The guessing itself was a fraction of a second. Same tool, same math a sniffed handshake would face, just fed from a file I built rather than one I captured.
+
+![hashcat recovering the password on the M1 GPU](talk/img/wpa2-crack.png)
+
+Once you have the capture file, though, the rest happens on your own machine, and that part I can show end to end. That last step is [`wpa2_demo.py`](examples/wpa2_demo.py): record once, then grind a wordlist at home until the tag matches.
+
+```{python}
+print(subprocess.run(["python3", "examples/wpa2_demo.py"],
+                     capture_output=True, text=True).stdout)
+```
+
+::: {.callout-warning title="Only on a network you own"}
+The deauth step disconnects real devices. Doing it to a network you don't own is illegal in most countries. The way to learn this is to make your own hotspot, set the password, and attack *that*. Nothing else.
+:::
+
+**The lesson:** once they have the handshake, the only thing between them and your network is the password itself. A word on a guessing list falls in minutes. A long, random passphrase sits in no list at all, so the offline attack runs forever and finds nothing.
+
+::: {.callout-note collapse="true" title="The code behind WPA2, with notes"}
+The numbers above come from these few functions. The full runnable version, which also builds a handshake and cracks it, is [`examples/wpa2_demo.py`](examples/wpa2_demo.py).
+
+``` python
+import hashlib, hmac
+
+def pmk(password, ssid):
+    # The slow step. 4096 rounds of HMAC-SHA1 turn the password into a 32-byte
+    # key. Slow on purpose: that slowness is what makes guessing expensive.
+    return hashlib.pbkdf2_hmac("sha1", password.encode(), ssid.encode(), 4096, 32)
+
+def prf512(key, label, data):
+    # Stretch the key to 64 bytes by chaining HMAC-SHA1 four times.
+    out = b""
+    for i in range(4):
+        out += hmac.new(key, label + b"\x00" + data + bytes([i]), hashlib.sha1).digest()
+    return out[:64]
+
+def ptk(pmk_key, ap_mac, my_mac, r_router, r_you):
+    # The "mix": fold in both randoms and both addresses. Fresh every connect,
+    # so a recording can never be replayed.
+    data = min(ap_mac, my_mac) + max(ap_mac, my_mac) + min(r_router, r_you) + max(r_router, r_you)
+    return prf512(pmk_key, b"Pairwise key expansion", data)
+
+def tag(ptk_key, handshake):
+    # The proof sent over the air: a one-way fingerprint keyed by the first 16
+    # bytes of the PTK. Easy to check, impossible to run backwards.
+    return hmac.new(ptk_key[:16], handshake, hashlib.sha1).digest()[:16]
+
+def matches(guess, cap):
+    # Try one password entirely offline: derive the key, tag the handshake,
+    # compare. No router in the loop, which is why offline guessing is fast.
+    k = ptk(pmk(guess, cap.ssid), cap.ap_mac, cap.my_mac, cap.r_router, cap.r_you)
+    return hmac.compare_digest(tag(k, cap.handshake), cap.tag)
+```
+
+The attack's first steps (scan, deauth, capture) are the `aircrack-ng` suite, not Python; the offline crack is the code above, or `hashcat -m 22000`.
+:::
+
+### WPA3: guess live, or not at all
+
+WPA2's flaw was that one recording let you guess forever, offline. WPA3 (rolling out since 2018) closes exactly that.
+
+**The idea.** Both sides mix the password into a Diffie-Hellman exchange. They swap *commitments*, numbers that hide a private secret, and from those, each side computes the very same key. The password never crosses the air, and neither does the key. There's no tag sitting in the recording to grind against.
+
+**The math**, again three lines:
+
+$$
+\begin{aligned}
+\text{PWE} &= \text{hash}(\text{password}) &&\text{both sides can derive it}\\
+A = \text{PWE}^{\,a},\quad B &= \text{PWE}^{\,b} &&\text{commitments; } a,\ b \text{ stay secret}\\
+K &= \text{PWE}^{\,a \cdot b} &&\text{same both sides, since } a \cdot b = b \cdot a
+\end{aligned}
+$$
+
+It's Diffie-Hellman, anchored to the password. A listener sees the commitments, but turning them into $K$ is the Diffie-Hellman problem, hard. (Real WPA3 does this on an elliptic curve; the idea is identical.)
+
+A worked example makes it concrete. Real WPA3 uses enormous numbers, but shrink them right down and you can do the whole thing by hand. Everything is modulo the prime $p = 23$, and the password gives the base $\text{PWE} = 5$. Each side picks a secret and sends a commitment:
+
+```{python}
+p, PWE = 23, 5
+a, b = 6, 15                      # Alice's and Bob's secrets
+
+A = pow(PWE, a, p)                # Alice sends A = 5**6  mod 23
+B = pow(PWE, b, p)                # Bob   sends B = 5**15 mod 23
+print(f"A = 5^{a} mod 23 = {A}")
+print(f"B = 5^{b} mod 23 = {B}")
+```
+
+They swap $A$ and $B$, and each raises the other's number to their own secret:
+
+```{python}
+K_alice = pow(B, a, p)            # Alice: B**a mod 23
+K_bob   = pow(A, b, p)            # Bob:   A**b mod 23
+print(f"Alice: K = {B}^{a} mod 23 = {K_alice}")
+print(f"Bob:   K = {A}^{b} mod 23 = {K_bob}")
+print("same key, never sent:", K_alice == K_bob)
+```
+
+Both land on the same number, and it never crosses the air, because $B^{a}$ and $A^{b}$ are both just $5^{\,a \cdot b}$. A listener has $23$, $5$, $8$ and $19$. To get the key they need the secret $6$ or $15$ back out of $5^{6}$ or $5^{15}$. With numbers this small that's a moment's work. With the hundreds-of-digits numbers real WPA3 uses, it's the discrete-log problem, and nobody can do it.
+
+Run the full exchange and the old attack falls flat. Matching passwords agree on a key, a wrong password is refused, and the WPA2 offline grind confirms nothing here, not even the correct password ([`examples/wpa3_demo.py`](examples/wpa3_demo.py)):
+
+```{python}
+print(subprocess.run(["python3", "examples/wpa3_demo.py"],
+                     capture_output=True, text=True).stdout)
+```
+
+**What actually changed:**
+
+|                 | WPA2              | WPA3                |
+|-----------------|-------------------|---------------------|
+| Where you guess | offline, at home  | live, at the router |
+| How fast        | billions / second | a few / minute      |
+
+Billions a second becomes a few a minute. That's the difference between a weak password falling in minutes and holding for years.
+
+::: {.callout-note collapse="true" title="The code behind WPA3, with notes"}
+The worked example above is just these lines. The full script, which also runs the WPA2 offline attack against a WPA3 exchange and watches it fail, is [`examples/wpa3_demo.py`](examples/wpa3_demo.py).
+
+``` python
+p, PWE = 23, 5            # toy numbers; real WPA3 works on an elliptic curve
+
+a, b = 6, 15             # Alice's and Bob's secret exponents
+A = pow(PWE, a, p)       # Alice's commitment: 5**6  mod 23
+B = pow(PWE, b, p)       # Bob's commitment:   5**15 mod 23
+
+K_alice = pow(B, a, p)   # B**a mod 23
+K_bob   = pow(A, b, p)   # A**b mod 23
+assert K_alice == K_bob  # same key: both equal 5**(a*b), and it never travels
+
+# A listener has p, PWE, A and B, but recovering a or b from PWE**a is the
+# discrete-log problem. At real key sizes that is infeasible, so there is
+# nothing to grind offline: the only way to test a password is a live guess.
+```
+:::
+
+## That's wifi
+
+End to end, the whole job was one thing: **prove you know a secret without ever showing it**, and the better the method got, the less it had to reveal.
+
+Hold onto that idea, because the next question is harder. Not *do you know a secret*, but *are you actually you?* That's where the iPhone, and the passport, come in.
+
+*To be continued.*
+
+### Run the code yourself
+
+``` bash
+python3 examples/wpa2_demo.py          # WPA2: build a handshake, crack it offline
+python3 examples/wpa2_online_guess.py  # why guessing at the router is hopeless
+python3 examples/wpa3_demo.py          # WPA3: same key, and the offline attack dies
+```
+
+Standard library only (Python 3.10+). Everything runs in memory against made-up networks. Test only what's yours.
