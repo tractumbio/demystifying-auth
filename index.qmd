@@ -1,0 +1,38 @@
+---
+title: "How does it actually know it's you?"
+subtitle: "A show-and-tell series about authentication."
+author:
+  name: "Dr. Adrian Cioanca"
+  email: adrian@tractumbio.com
+  url: "https://tractumbio.com"
+  affiliations:
+    - name: Tractum Bio
+      city: Canberra
+      country: Australia
+      url: "https://tractumbio.com"
+date: today
+date-format: long
+toc: false
+---
+
+::: brand-links
+[tractumbio.com](https://tractumbio.com) · [LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio) · [adrian\@tractumbio.com](mailto:adrian@tractumbio.com)
+:::
+
+Every few weeks there's another breach in the news, another pile of customer data out in the open. We've all got a dozen accounts tied to our real lives, and the thing standing between a stranger and all of it is one moment: a screen asking *"is it really you?"*
+
+I kept wondering how that question actually gets answered, underneath the marketing. So I went digging back into the math and the mechanics I'd gone rusty on, and this series is what I found. **I'm not an expert.** I'm someone who wanted to know how it really works, and wrote it down.
+
+Each walk takes one everyday thing, asks how it proves who you are, and then tries to break it. Every number and picture is computed when the page is built, not pasted in. Any passwords are made up, and any attack is only ever run on something I own.
+
+## The walks
+
+### [Part one · Wi-Fi](wifi.qmd)
+
+How your laptop proves it knows the wifi password **without ever sending it**, and what an attacker does instead: record one handshake, then guess offline. WPA2, WPA3, a real handshake cracked on a laptop GPU, and why a long passphrase is the whole game.
+
+### [Part two · Your face](biometrics.qmd)
+
+What actually happens when your phone recognises you. A **real** face-recognition model, taken apart step by step: pixels, kernels, a 512-number fingerprint, and a map of face-space showing why two photos of the same person match while everyone else, me included, sits far apart.
+
+*More to come. The thread running through all of it is the same: prove who you are without handing over the thing that proves it.*

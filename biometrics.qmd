@@ -1,0 +1,217 @@
+---
+title: "Part two · Your face: are you actually you?"
+subtitle: "A show-and-tell series about authentication."
+author:
+  name: "Dr. Adrian Cioanca"
+  email: adrian@tractumbio.com
+  url: "https://tractumbio.com"
+  affiliations:
+    - name: Tractum Bio
+      city: Canberra
+      country: Australia
+      url: "https://tractumbio.com"
+date: today
+date-format: long
+---
+
+::: brand-links
+[tractumbio.com](https://tractumbio.com) · [LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio) · [adrian\@tractumbio.com](mailto:adrian@tractumbio.com)
+:::
+
+Part one was about a secret you *know*: the wifi password. This one is about something you *are*: your face. The question changes shape completely.
+
+When you first set up Face ID, you look into the phone and it takes you in. Call that day one. Every time you unlock it afterwards, it looks again and has to decide one thing.
+
+> **Is this the same face I was shown on day one?**
+
+Not *do you know a secret*. There's no secret to know. Just: is this you, again? And unlike a password, your face isn't exact. The light is different, the angle is different, you've shaved, you're tired. So the phone can't check for an exact match. It has to measure how *close* two faces are, and decide if that's close enough. That one word, close, is the whole difference between this and a password.
+
+I can't open Apple's Face ID, it's sealed in the phone on purpose. So to show the mechanics I use an open face-recognition model, [ArcFace](https://github.com/onnx/models), run on my laptop. It's the same idea: a face in, a list of numbers out. Everything below, every number, every picture, is really computed. The faces are public-domain portraits, plus one of me.
+
+## From a face to a number
+
+The whole job is to turn a photo into a short list of numbers that's the same for *you* every time, and different for everyone else. Here's how, one step at a time.
+
+### A picture is just a grid of numbers
+
+A photo isn't a face to a computer. It's a grid of pixels, and each pixel is a number for how bright it is, from 0 (black) to 255 (white). A colour image has three such grids, for red, green and blue.
+
+My headshot is 640 by 640 pixels, so `640 × 640 × 3` numbers. Zoom right in on a tiny 6 by 6 patch of it (just the brightness) and the "image" is literally this:
+
+```
+[[16 18 20 19 19 21]
+ [16 16 18 20 24 22]
+ [16 16 20 25 28 23]
+ [16 18 21 24 27 22]
+ [17 18 19 20 21 19]
+ [14 17 19 20 18 15]]
+```
+
+That's it. Everything that follows is arithmetic on grids like this one.
+
+### Line it up first
+
+Before measuring anything, the face has to be found and squared up, so a tilt of the head or a step closer to the camera doesn't count as a different person. A small detector finds the face and five landmarks (the eyes, the nose, the corners of the mouth), and the image is rotated and scaled so those landmarks land in standard spots. Out comes a tidy 112 by 112 crop, eyes level, every time:
+
+![One face, detected and aligned to a standard 112×112 crop.](talk/img/bio/bio-aligned.png){width=240}
+
+Do that to everyone and they line up like passport photos. These are the faces I'll compare for the rest of the walk:
+
+![The cast: 17 public-domain portraits, plus me, all aligned the same way.](talk/img/bio/bio-gallery.png)
+
+### Kernels: sliding a little grid over the image
+
+Now the real work. The tool for pulling features out of a grid of pixels is a **kernel**: a tiny grid of numbers, often just 3 by 3, that slides over the image. At each spot it multiplies its numbers against the pixels underneath, adds them up, and writes down the single result. Slide it everywhere and you get a new grid.
+
+What a kernel does depends on its numbers. This one,
+
+```
+[[-1  0  1]
+ [-2  0  2]
+ [-1  0  1]]
+```
+
+subtracts the left side from the right, so it lights up wherever brightness changes going across: vertical edges. Run it over the aligned face and a 4 by 4 patch near the jaw comes out like this, small where the face is smooth and large right on an edge:
+
+```
+[[ 45.8   82.5   89.1   33.1]
+ [ 59.5   28.6   46.8  106.3]
+ [187.4  173.4  128.4  116.3]
+ [432.9  434.3  480.8  429.7]]
+```
+
+Seen as a picture, that kernel turns a face into its outlines:
+
+![Left: the raw pixels. Right: the same face after one edge kernel.](talk/img/bio/bio-edges.png){width=420}
+
+Different numbers in the grid do different jobs. A few simple ones, all hand-made, applied to the same face:
+
+![Simple hand-made kernels: blur, sharpen, edge detectors, emboss.](talk/img/bio/bio-kernels.png)
+
+### What happens at each level
+
+A neural network doesn't use hand-made kernels. It **learns** them, thousands of them, by being shown millions of faces. Here are the actual kernels from the *first* layer of the model I'm using, 64 of them, each a 3 by 3 patch across the three colours:
+
+![Real first-layer kernels the model learned. Mostly edge and colour detectors.](talk/img/bio/bio-learned.png)
+
+They're crude on their own: edges, colour contrasts, little gradients. The power comes from stacking. The first layer finds edges. The next layer runs its own kernels over *those*, so it finds corners and curves where edges meet. The next finds eye-shaped things, nose-shaped things, textures of skin and hair. Layer after layer, about a hundred of them, each building on the last, until the final layer isn't looking at pixels at all but at "what kind of face is this".
+
+### The 512-number fingerprint
+
+At the very end, the model boils the whole face down to **512 numbers**. That list is the face's fingerprint, its *embedding*. It is what a system like Face ID actually stores: not your photo, a vector of numbers.
+
+Here are the first 8 of the 512, for two photos of Obama, one of Trump, and one of me:
+
+```
+Obama  (photo 1): [ 0.068  0.006 -0.012  0.069  0.067 -0.050 -0.037 -0.045 ]
+Obama  (photo 2): [ 0.084  0.006  0.003  0.083  0.046 -0.031 -0.019 -0.052 ]
+Trump           : [ 0.046 -0.075 -0.048 -0.021 -0.036  0.047  0.079 -0.013 ]
+Me              : [ 0.050  0.034  0.009  0.009  0.005  0.043 -0.036 -0.029 ]
+```
+
+Look at the two Obama rows: close, number for number, even though they're different photographs. Trump and I are off doing our own thing. That's the whole trick, visible in the first 8 of 512: the same person lands in nearly the same place, everyone else lands elsewhere.
+
+## Measuring sameness
+
+### Distance between two faces
+
+To compare two faces you compare their two lists of 512 numbers. The usual measure is **cosine similarity**: 1.0 means the two point in exactly the same direction, 0.0 means they're unrelated. Across these faces it comes out astonishingly clean:
+
+- Two photos of the **same person**: about **0.8**.
+- Two **different people**: about **0.0**.
+
+Not "a bit higher for the same person". The same person scores near the top of the scale, and different people score near nothing. The model isn't hesitating.
+
+### Every face against every face
+
+Compare all 18 faces with each other and you get a grid of scores. Bright means similar, dark means not:
+
+![Every face against every face. Bright diagonal is each face with itself. The two bright off-diagonal blocks are the same-person pairs. Everything else is dark.](talk/img/bio/bio-heatmap.png)
+
+The diagonal is bright because every face matches itself. The only *other* bright spots are the two same-person pairs (the two Obamas, the two Bidens), each around **0.77**. Everywhere else, every pairing of two different people, the average score is **0.02**. Different faces are, mathematically, almost unrelated.
+
+### A map of face-space
+
+Those 512 numbers are a point in a 512-dimensional space, which is impossible to picture. But you can flatten it down to a 2-D map that keeps the distances roughly honest (the same family of trick as UMAP or t-SNE). Each face becomes a dot, and the blue lines join the two photos of each person:
+
+![A 2-D map of face-space. The two photos of each person sit together; everyone else is spread out.](talk/img/bio/bio-facemap.png)
+
+The pairs sit right on top of each other. In fact, if you ask "who is the single closest face to Obama out of all seventeen others", the answer is *the other photo of Obama*. Same for Biden. Your nearest neighbour in face-space is yourself.
+
+## Where do I fit?
+
+So where do I land against seventeen famous faces? Here's me against each of them, sorted:
+
+![My similarity to each famous face. My best match is Obama, at 0.16. The dashed line is roughly where a real same-person match begins.](talk/img/bio/bio-adrian.png)
+
+My closest "lookalike" is Obama, at **0.16**. And 0.16 is nothing. Remember the scale: the same person sits around **0.8**, and a real match needs to be up past **0.5**. My best match scores *a fifth* of what two photos of one person score. The model isn't saying "a little bit like Obama". It's saying, with total confidence, that I am **none of these people**. The gap between "same person" and "most similar stranger" is not a small margin. It's the whole scale.
+
+That's the reassuring half of face recognition: strangers don't accidentally match. Your face really is close to a unique point, and everyone else is miles away.
+
+### The one exception: the Bushes
+
+There's a single place in the whole grid where the dark field lights up at all. The most similar *different-person* pair, out of 136 of them, is **George W. Bush and George H. W. Bush**, at **0.33**. Father and son. On the map they sit side by side.
+
+Nobody told the model they're related. Their faces simply share real structure, and the maths picks it up. It's a lovely result: family resemblance is genuine and measurable. But notice it's still only 0.33, well under the 0.5 where a true match begins, and nowhere near the 0.8 of the same person. Related is not the same as identical, and the model keeps them apart.
+
+## Play with it yourself
+
+The whole pipeline is a few lines once the model is loaded. Point it at any faces you like and see what it says.
+
+Some things worth trying:
+
+- **Who do you look like?** Run your own photo against a folder of celebrities and read off the top of the list. (Spoiler: the number will be small.)
+- **Whose phone could you unlock?** Nobody's. But it's convincing to watch every score sit near zero.
+- **Pick two people you think look alike** and see if the model agrees. Doubles, lookalikes, a parent and child like the Bushes.
+- **Try twins**, if you can find two photos. This is the one case that can genuinely fool it, and it's worth seeing the number climb.
+
+::: {.callout-note collapse="true" title="The pipeline, with notes"}
+Not standard library this time: it needs a few packages and two pretrained models. Set-up:
+
+``` bash
+pip install numpy opencv-python-headless onnxruntime
+# ArcFace (turns a face into 512 numbers) and YuNet (finds the face + landmarks):
+#   arcface : github.com/onnx/models  (vision/body_analysis/arcface)
+#   yunet   : github.com/opencv/opencv_zoo (models/face_detection_yunet)
+```
+
+``` python
+import numpy as np, cv2, onnxruntime as ort
+
+arc = ort.InferenceSession("arcface.onnx")          # 112x112 face -> 512 numbers
+det = cv2.FaceDetectorYN.create("yunet.onnx", "", (320, 320), 0.6, 0.3, 5000)
+
+# Where the eyes, nose and mouth should end up in the 112x112 crop:
+REF = np.float32([[38.29,51.70],[73.53,51.50],[56.03,71.74],[41.55,92.37],[70.73,92.20]])
+
+def embedding(path):
+    img = cv2.imread(path); h, w = img.shape[:2]
+    det.setInputSize((w, h)); _, faces = det.detect(img)       # find the face
+    pts = max(faces, key=lambda f: f[-1])[4:14].reshape(5, 2)  # its 5 landmarks
+    M, _ = cv2.estimateAffinePartial2D(pts.astype(np.float32), REF)
+    face = cv2.warpAffine(img, M, (112, 112))                  # line it up
+    rgb  = cv2.cvtColor(face, cv2.COLOR_BGR2RGB).astype(np.float32)
+    v = arc.run(None, {arc.get_inputs()[0].name: np.transpose(rgb, (2,0,1))[None]})[0][0]
+    return v / np.linalg.norm(v)                               # the 512-number fingerprint
+
+def similarity(a, b):      # 1.0 = same direction, 0.0 = unrelated
+    return float(embedding(a) @ embedding(b))
+
+print(similarity("me_1.jpg", "me_2.jpg"))   # same person  -> ~0.8
+print(similarity("me.jpg",   "obama.jpg"))  # different     -> ~0.0
+```
+:::
+
+## The catch: you can't change your face
+
+All of that is the good news. Here's the price.
+
+> **A password you can change. A face you cannot.**
+
+That fingerprint is just numbers, and in Part one we saw what happens to numbers: they leak, by the billion. The entire breach story applies here too, with one brutal difference. When a password leaks you change it and move on. When your face template leaks, there is no new face to issue. It's permanent. The same is true of your fingerprint, your iris, every part of you a scanner can measure.
+
+That's exactly why a face should never be a secret you *send*. It belongs as a **local key**, not a shared password. And that is precisely what Face ID does. The template never leaves the phone, it's sealed in a chip called the Secure Enclave, and the face doesn't get sent anywhere to prove who you are. All it does is unlock a cryptographic key that's already sitting on the device. The phone answers "are you you?" by itself, in your hand, and what actually crosses the wire to a website is not your face at all. It's a signed proof, made with that key.
+
+Which is the next question. What is that key, and how does signing with it prove who you are to a server that has never seen your face?
+
+*To be continued.*

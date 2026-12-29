@@ -1,6 +1,6 @@
 ---
-title: "How does it actually know it's you?"
-subtitle: "A show-and-tell about authentication. Part one: wifi."
+title: "Part one · Wi-Fi: proving you know the password"
+subtitle: "A show-and-tell series about authentication."
 author:
   name: "Dr. Adrian Cioanca"
   email: adrian@tractumbio.com
@@ -434,9 +434,9 @@ End to end, the whole job was one thing: **prove you know a secret without ever 
 
 A few things worth keeping, then. On WPA2 the length of your passphrase is the whole game: a real word falls in minutes, a long random one sits in no list and holds. Anything that has ever leaked is already gone, so [check your own](https://haveibeenpwned.com) and stop reusing it. And where your router offers WPA3, turn it on, because it fixes the thing a strong password can only paper over.
 
-Hold onto the bigger idea, though, because the next question is harder. Not *do you know a secret*, but *are you actually you?* That's where the iPhone, and the passport, come in.
+Hold onto the bigger idea, though, because the next question is harder. Not *do you know a secret*, but *are you actually you?* That's where your face comes in, and it's a very different kind of proof.
 
-*To be continued.*
+*Carry on to [Part two · Your face](biometrics.qmd).*
 
 ### Run the code yourself
 

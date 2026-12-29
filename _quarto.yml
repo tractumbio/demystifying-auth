@@ -1,13 +1,39 @@
 project:
-  type: default
+  type: website
   output-dir: _site
-  render:
-    - show-and-tell.qmd
   resources:
     - assets/favicon.svg
+    - assets/logo.png
+
+# A show-and-tell SERIES about authentication. Each walk is its own page.
+website:
+  title: "How does it actually know it's you?"
+  description: "A show-and-tell series about authentication, by Dr. Adrian Cioanca."
+  favicon: assets/favicon.svg
+  navbar:
+    logo: assets/logo.png
+    logo-href: "https://tractumbio.com"
+    title: false
+    left:
+      - href: index.qmd
+        text: Home
+      - href: wifi.qmd
+        text: "Part one · Wi-Fi"
+      - href: biometrics.qmd
+        text: "Part two · Faces"
+    right:
+      - icon: globe
+        href: "https://tractumbio.com"
+        aria-label: tractumbio.com
+      - icon: linkedin
+        href: "https://www.linkedin.com/in/adrian-c-58743b25a"
+        aria-label: LinkedIn
+      - icon: github
+        href: "https://github.com/tractumbio"
+        aria-label: GitHub
 
 # Executed cell outputs are cached in _freeze/ and committed, so a publish or a
-# CI build reproduces the page without needing the Python venv (or the GPU the
+# CI build reproduces the pages without needing the Python venv (or the GPU the
 # crack ran on). Delete _freeze/ and re-render to refresh.
 execute:
   freeze: auto
@@ -32,6 +58,5 @@ format:
     fig-cap-location: bottom
     backgroundcolor: "#F9FBF8"
     include-in-header: _head.html
-    include-before-body: _brand-header.html
     grid:
       body-width: 920px
