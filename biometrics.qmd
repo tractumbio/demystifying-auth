@@ -245,9 +245,11 @@ That fingerprint is just numbers, and in Part one we saw what happens to numbers
 
 That's exactly why a face should never be a secret you *send*. It belongs as a **local key**, not a shared password. And that is precisely what Face ID does. The template never leaves the phone, it's sealed in a chip called the Secure Enclave, and the face doesn't get sent anywhere to prove who you are. All it does is unlock a cryptographic key that's already sitting on the device. The phone answers "are you you?" by itself, in your hand, and what actually crosses the wire to a website is not your face at all. It's a signed proof, made with that key.
 
-Which is the next question. What is that key, and how does signing with it prove who you are to a server that has never seen your face?
+And that's one phone, in one hand, answering for one person.
 
-*To be continued.*
+The next question is a different beast. Not *are you you?*, but *are you you, and are you allowed, a hundred thousand times a second?* Every time a card taps a reader at the supermarket, or a bank waves a payment through, something has to check who you are and what you're cleared to do, against databases the size of a country, in the blink of an eye. At that scale, speed stops being a detail and becomes the whole problem.
+
+That's where the series goes next.
 
 ## The series
 

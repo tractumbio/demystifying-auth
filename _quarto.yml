@@ -14,8 +14,6 @@ website:
   description: "A show-and-tell series about authentication, by Dr. Adrian Cioanca."
   favicon: assets/favicon.svg
   navbar:
-    logo: assets/logo.png
-    logo-href: "https://tractumbio.com"
     title: false
     left:
       - href: index.qmd
@@ -25,15 +23,12 @@ website:
       - href: biometrics.qmd
         text: "Part two · Faces"
     right:
-      - icon: globe
-        href: "https://tractumbio.com"
-        aria-label: tractumbio.com
       - icon: linkedin
         href: "https://www.linkedin.com/in/adrian-c-58743b25a"
         aria-label: LinkedIn
       - icon: github
-        href: "https://github.com/tractumbio"
-        aria-label: GitHub
+        href: "https://github.com/tractumbio/passwords-to-passkeys"
+        aria-label: GitHub repository
 
 # Executed cell outputs are cached in _freeze/ and committed, so a publish or a
 # CI build reproduces the pages without needing the Python venv (or the GPU the
