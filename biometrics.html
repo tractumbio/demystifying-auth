@@ -9,7 +9,7 @@
 <meta name="author" content="Dr.&nbsp;Adrian Cioanca">
 <meta name="dcterms.date" content="2026-12-30">
 
-<title>Part two · Your face: are you actually you? – How does it actually know it’s you?</title>
+<title>Face authentication – How does it actually know it’s you?</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -135,11 +135,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./wifi.html"> 
-<span class="menu-text">Part one · Wi-Fi</span></a>
+<span class="menu-text">Wi-Fi security</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./biometrics.html" aria-current="page"> 
-<span class="menu-text">Part two · Faces</span></a>
+<span class="menu-text">Face authentication</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -186,9 +186,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#where-do-i-fit" id="toc-where-do-i-fit" class="nav-link" data-scroll-target="#where-do-i-fit">Where do I fit?</a></li>
   <li><a href="#finding-me-in-the-wild" id="toc-finding-me-in-the-wild" class="nav-link" data-scroll-target="#finding-me-in-the-wild">Finding me in the wild</a></li>
-  <li><a href="#running-it-yourself" id="toc-running-it-yourself" class="nav-link" data-scroll-target="#running-it-yourself">Running it yourself</a></li>
   <li><a href="#the-catch-you-cant-change-your-face" id="toc-the-catch-you-cant-change-your-face" class="nav-link" data-scroll-target="#the-catch-you-cant-change-your-face">The catch: you can’t change your face</a></li>
-  <li><a href="#the-series" id="toc-the-series" class="nav-link" data-scroll-target="#the-series">The series</a></li>
+  <li><a href="#replicate-it-yourself" id="toc-replicate-it-yourself" class="nav-link" data-scroll-target="#replicate-it-yourself">Replicate it yourself</a>
+  <ul class="collapse">
+  <li><a href="#ideas-to-try" id="toc-ideas-to-try" class="nav-link" data-scroll-target="#ideas-to-try">Ideas to try</a></li>
+  </ul></li>
   </ul>
 </nav>
 </nav>
@@ -201,7 +203,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Part two · Your face: are you actually you?</h1>
+<h1 class="title">Face authentication</h1>
 <p class="subtitle lead">A show-and-tell series about authentication.</p>
 </div>
 
@@ -241,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="brand-links">
 <p><a href="https://www.linkedin.com/in/adrian-c-58743b25a">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=m-zNPssAAAAJ">Google Scholar</a> · <a href="https://github.com/tractumbio">GitHub</a></p>
 </div>
-<p>Part one was about a secret you <em>know</em>: the wifi password. This one is about something you <em>are</em>: your face. The question changes shape completely.</p>
+<p><a href="./wifi.html">The wifi walk</a> was about a secret you <em>know</em>: the password. This one is about something you <em>are</em>: your face. The question changes shape completely.</p>
 <p>When you first set up Face ID, you look into the phone and it takes you in. Call that day one. Every time you unlock it afterwards, it looks again and has to decide one thing.</p>
 <blockquote class="blockquote">
 <p><strong>Is this the same face I was shown on day one?</strong></p>
@@ -424,46 +426,27 @@ Me              : [ 0.050  0.034  0.009  0.009  0.005  0.043 -0.036 -0.029 ]</co
 </blockquote>
 <p>The three people beside me are blurred because they never agreed to this. I didn’t ask them, and I didn’t need to. Their faces were in a photo on the internet, and that is all it takes. Everything I did to find <em>myself</em>, anyone can do to find <em>them</em>, from pictures they never chose to hand over. That’s the part that should sit uneasily. The same technology that conveniently unlocks your phone lets a stranger pick you out of a crowd in a photo you didn’t know was taken.</p>
 </section>
-<section id="running-it-yourself" class="level2">
-<h2 class="anchored" data-anchor-id="running-it-yourself">Running it yourself</h2>
-<p>The whole pipeline is a few lines once the model is loaded. Point it at any faces you are free to use and see what it says.</p>
-<p>Some things worth trying:</p>
-<ul>
-<li><strong>Who do you look like?</strong> Run your own photo against a folder of celebrities and read off the top of the list. (Spoiler: the number will be small.)</li>
-<li><strong>Whose phone could you unlock?</strong> Nobody’s. But it’s convincing to watch every score sit near zero.</li>
-<li><strong>Pick two people you think look alike</strong> and see if the model agrees. Doubles, lookalikes, a parent and child like the Bushes.</li>
-<li><strong>Try twins</strong>, if you can find two photos. This is the one case that can genuinely fool it, and it’s worth seeing the number climb.</li>
-</ul>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Only with faces people are happy to share
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Use your own photos, public-domain portraits, or friends who have said yes. A face is personal data, and the whole lesson above is that matching someone without their consent is trivially easy, which is exactly why you shouldn’t.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>The pipeline, with notes
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Not standard library this time: it needs a few packages and two pretrained models. Set-up:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install numpy opencv-python-headless onnxruntime</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ArcFace (turns a face into 512 numbers) and YuNet (finds the face + landmarks):</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   arcface : github.com/onnx/models  (vision/body_analysis/arcface)</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   yunet   : github.com/opencv/opencv_zoo (models/face_detection_yunet)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="the-catch-you-cant-change-your-face" class="level2">
+<h2 class="anchored" data-anchor-id="the-catch-you-cant-change-your-face">The catch: you can’t change your face</h2>
+<p>Being findable by anyone is bad enough. What makes it permanent is the next thing.</p>
+<blockquote class="blockquote">
+<p><strong>A password you can change. A face you cannot.</strong></p>
+</blockquote>
+<p>That fingerprint is just numbers, and in the wifi walk we saw what happens to numbers: they leak, by the billion. The entire breach story applies here too, with one brutal difference. When a password leaks you change it and move on. When your face template leaks, there is no new face to issue. It’s permanent. The same is true of your fingerprint, your iris, every part of you a scanner can measure.</p>
+<p>That’s exactly why a face should never be a secret you <em>send</em>. It belongs as a <strong>local key</strong>, not a shared password. And that is precisely what Face ID does. The template never leaves the phone, it’s sealed in a chip called the Secure Enclave, and the face doesn’t get sent anywhere to prove who you are. All it does is unlock a cryptographic key that’s already sitting on the device. The phone answers “are you you?” by itself, in your hand, and what actually crosses the wire to a website is not your face at all. It’s a signed proof, made with that key.</p>
+<p>And that’s one phone, in one hand, answering for one person. The next question is a different beast. Not <em>are you you?</em>, but <em>are you you, and are you allowed, a hundred thousand times a second?</em> Every time a card taps a reader at the supermarket, or a bank waves a payment through, something has to check who you are and what you’re cleared to do, against databases the size of a country, in the blink of an eye. At that scale, speed stops being a detail and becomes the whole problem.</p>
+</section>
+<section id="replicate-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="replicate-it-yourself">Replicate it yourself</h2>
+<p>The whole pipeline is a few lines once the models are loaded. Point it at any faces you are free to use and see what it says.</p>
+<p><strong>Get the code and models.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/tractumbio/passwords-to-passkeys</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> passwords-to-passkeys</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install numpy opencv-python-headless onnxruntime</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Two pretrained models, downloaded once:</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   arcface (a face -&gt; 512 numbers)  : github.com/onnx/models  (vision/body_analysis/arcface)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   yunet   (finds the face + landmarks) : github.com/opencv/opencv_zoo (models/face_detection_yunet)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Run it.</strong> The whole thing is two functions: turn a face into 512 numbers, then compare two faces.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, cv2, onnxruntime <span class="im">as</span> ort</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>arc <span class="op">=</span> ort.InferenceSession(<span class="st">"arcface.onnx"</span>)          <span class="co"># 112x112 face -&gt; 512 numbers</span></span>
@@ -487,32 +470,30 @@ Me              : [ 0.050  0.034  0.009  0.009  0.005  0.043 -0.036 -0.029 ]</co
 <span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(similarity(<span class="st">"me_1.jpg"</span>, <span class="st">"me_2.jpg"</span>))   <span class="co"># same person  -&gt; ~0.8</span></span>
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(similarity(<span class="st">"me.jpg"</span>,   <span class="st">"obama.jpg"</span>))  <span class="co"># different     -&gt; ~0.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="ideas-to-try" class="level3">
+<h3 class="anchored" data-anchor-id="ideas-to-try">Ideas to try</h3>
+<ul>
+<li><strong>Who do you look like?</strong> Run your own photo against a folder of celebrities and read off the top of the list. (Spoiler: the number will be small.)</li>
+<li><strong>Whose phone could you unlock?</strong> Nobody’s. But it’s convincing to watch every score sit near zero.</li>
+<li><strong>Pick two people you think look alike</strong> and see if the model agrees. Doubles, lookalikes, a parent and child like the Bushes.</li>
+<li><strong>Try twins</strong>, if you can find two photos. This is the one case that can genuinely fool it, and it’s worth seeing the number climb.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Only with faces people are happy to share
 </div>
 </div>
+<div class="callout-body-container callout-body">
+<p>Use your own photos, public-domain portraits, or friends who have said yes. A face is personal data, and the whole lesson above is that matching someone without their consent is trivially easy, which is exactly why you shouldn’t.</p>
 </div>
-</section>
-<section id="the-catch-you-cant-change-your-face" class="level2">
-<h2 class="anchored" data-anchor-id="the-catch-you-cant-change-your-face">The catch: you can’t change your face</h2>
-<p>Being findable by anyone is bad enough. What makes it permanent is the next thing.</p>
-<blockquote class="blockquote">
-<p><strong>A password you can change. A face you cannot.</strong></p>
-</blockquote>
-<p>That fingerprint is just numbers, and in Part one we saw what happens to numbers: they leak, by the billion. The entire breach story applies here too, with one brutal difference. When a password leaks you change it and move on. When your face template leaks, there is no new face to issue. It’s permanent. The same is true of your fingerprint, your iris, every part of you a scanner can measure.</p>
-<p>That’s exactly why a face should never be a secret you <em>send</em>. It belongs as a <strong>local key</strong>, not a shared password. And that is precisely what Face ID does. The template never leaves the phone, it’s sealed in a chip called the Secure Enclave, and the face doesn’t get sent anywhere to prove who you are. All it does is unlock a cryptographic key that’s already sitting on the device. The phone answers “are you you?” by itself, in your hand, and what actually crosses the wire to a website is not your face at all. It’s a signed proof, made with that key.</p>
-<p>And that’s one phone, in one hand, answering for one person.</p>
-<p>The next question is a different beast. Not <em>are you you?</em>, but <em>are you you, and are you allowed, a hundred thousand times a second?</em> Every time a card taps a reader at the supermarket, or a bank waves a payment through, something has to check who you are and what you’re cleared to do, against databases the size of a country, in the blink of an eye. At that scale, speed stops being a detail and becomes the whole problem.</p>
-<p>That’s where the series goes next.</p>
-</section>
-<section id="the-series" class="level2">
-<h2 class="anchored" data-anchor-id="the-series">The series</h2>
-<p><em>Demystifying authentication</em>, one method at a time.</p>
-<ol type="1">
-<li><a href="./wifi.html"><strong>Wireless security: principles and threats</strong></a>. Proving you know the password.</li>
-<li><a href="./biometrics.html"><strong>Face detection</strong></a>. Scary good, but the record is permanent. <em>(you’re here)</em></li>
-</ol>
-<p><em>All the code and the write-ups live on GitHub: <a href="https://github.com/tractumbio/passwords-to-passkeys">tractumbio/passwords-to-passkeys</a>.</em></p>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
