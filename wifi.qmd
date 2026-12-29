@@ -438,7 +438,7 @@ Everything in this walk runs on your own machine: standard library only (Python 
 **Get the code.**
 
 ``` bash
-git clone https://github.com/tractumbio/passwords-to-passkeys
+git clone https://github.com/tractumbio/demystifying-auth
 cd passwords-to-passkeys
 ```
 

@@ -203,7 +203,7 @@ The whole pipeline is a few lines once the models are loaded. Point it at any fa
 **Get the code and models.** The write-ups and the wifi scripts live in the repo; the face pipeline is the short script below. It needs a few packages and two pretrained models, downloaded once and named to match the script.
 
 ``` bash
-git clone https://github.com/tractumbio/passwords-to-passkeys
+git clone https://github.com/tractumbio/demystifying-auth
 cd passwords-to-passkeys
 pip install numpy opencv-python-headless onnxruntime
 
