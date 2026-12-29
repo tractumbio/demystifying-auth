@@ -154,6 +154,28 @@ There's a single place in the whole grid where the dark field lights up at all. 
 
 Nobody told the model they're related. Their faces simply share real structure, and the maths picks it up. It's a lovely result: family resemblance is genuine and measurable. But notice it's still only 0.33, well under the 0.5 where a true match begins, and nowhere near the 0.8 of the same person. Related is not the same as identical, and the model keeps them apart.
 
+## Finding me in the wild
+
+Everything so far used portraits I chose. Here's the uncomfortable version. I searched my own name, took the first handful of images off the web, and fed them in cold. No training, no tuning. Just photos of me that other people had posted: different years, different lighting, different cameras.
+
+Every one of them matched. Three different web photos of me, each scored against a single reference:
+
+![Different photos of me from the web, all matched to one reference.](talk/img/bio/bio-me-web.png)
+
+They came in at 0.73, 0.77, and right up to 0.98 for one that was nearly the same shot. Meanwhile the images that were *not* me (a different person who shares my name, a couple of junk thumbnails) all sat below 0.17. On the first try, with no setup, the model sorted every photo of me from everyone else.
+
+And it doesn't need me alone in the frame. Give it a group photo and it finds every face, compares each to my reference, and picks me out:
+
+![The model scanned four faces and flagged the one that matches my reference. The other three scored below 0.1. I have blurred them.](talk/img/bio/bio-crowd.png)
+
+It did the same in a photo with sixteen faces. One person in a crowd is no harder than one person alone.
+
+Now look again at that picture, and at what I had to do to it.
+
+> **I can find anyone, in any photo, without their permission.**
+
+The three people beside me are blurred because they never agreed to this. I didn't ask them, and I didn't need to. Their faces were in a photo on the internet, and that is all it takes. Everything I did to find *myself*, anyone can do to find *them*, from pictures they never chose to hand over. That's the part that should sit uneasily. The same technology that conveniently unlocks your phone lets a stranger pick you out of a crowd in a photo you didn't know was taken.
+
 ## Play with it yourself
 
 The whole pipeline is a few lines once the model is loaded. Point it at any faces you like and see what it says.
@@ -164,6 +186,10 @@ Some things worth trying:
 - **Whose phone could you unlock?** Nobody's. But it's convincing to watch every score sit near zero.
 - **Pick two people you think look alike** and see if the model agrees. Doubles, lookalikes, a parent and child like the Bushes.
 - **Try twins**, if you can find two photos. This is the one case that can genuinely fool it, and it's worth seeing the number climb.
+
+::: {.callout-warning title="Only with faces people are happy to share"}
+Use your own photos, public-domain portraits, or friends who have said yes. A face is personal data, and the whole lesson above is that matching someone without their consent is trivially easy, which is exactly why you shouldn't.
+:::
 
 ::: {.callout-note collapse="true" title="The pipeline, with notes"}
 Not standard library this time: it needs a few packages and two pretrained models. Set-up:
@@ -204,7 +230,7 @@ print(similarity("me.jpg",   "obama.jpg"))  # different     -> ~0.0
 
 ## The catch: you can't change your face
 
-All of that is the good news. Here's the price.
+Being findable by anyone is bad enough. What makes it permanent is the next thing.
 
 > **A password you can change. A face you cannot.**
 
