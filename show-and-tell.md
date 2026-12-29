@@ -14,14 +14,18 @@ So I started wondering how that question actually gets answered. Not the
 marketing version, the real one, underneath.
 
 Here's my angle. I've spent years doing data science, the fancy stats, the
-modelling, the clean notebooks. Lately I've been working much closer to the
-dirty side of things, and I kept bumping into security and authentication and
-realising my understanding was thin. I could *use* these systems. I couldn't
-have told you how any of them actually worked.
+modelling, the clean notebooks. These days, as a data and AI consultant, I'm
+much closer to delivery, and that changes things. Being able to *use* auth
+isn't enough. It has to be embedded in the work from the start, not bolted on
+at the end.
 
-So I did something about it. I read, I broke things on my own machine, and I
-kept notes. This is me sharing those notes. **I'm not an expert.** I'm someone
-who felt he needed to know, and wrote down what he found.
+Integrating the auth pipeline into a build is one thing, and honestly the
+easier thing: the hyperscalers have teams and ready-made pipelines to help you
+there. What nagged at me was the layer underneath. My knowledge of the math,
+the cryptography and the mechanics had gone rusty. So I did a bit of a dive.
+
+This is me sharing what I found. **I'm not an expert.** I'm someone who felt he
+needed to know how it actually works, and wrote it down.
 
 The format for each topic is the same:
 
