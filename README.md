@@ -1,74 +1,65 @@
-# Passwords to passkeys: authentication, hands-on
+# Demystifying authentication
 
-A short course on how systems check who you are: where each method came from, the
-principles that outlast the methods, and the attacks that forced each change.
-Every threat has a runnable example, and most show a weak version next to the fixed one.
+A show-and-tell series on how a machine decides it's really *you*, one method at a
+time: the everyday thing, the problem underneath, and how it's solved, with the
+actual maths and short, runnable code. By Dr. Adrian Cioanca.
 
-## Read it as one page
+## ▶ Read it at **[tractumbio.github.io/demystifying-auth](https://tractumbio.github.io/demystifying-auth/)**
 
-Download [`course.html`](course.html) and open it in a browser. It works offline and includes all the code.
-After editing a lesson or example, rebuild it with `pip install markdown pygments && python build_html.py`.
+## The walks
 
-## Lessons
-
-| # | Lesson | Covers |
+| | Walk | What it covers |
 |---|---|---|
-| 1 | [Timeline](lessons/01-timeline.md) | From shared-computer passwords (1961) to passkeys |
-| 2 | [Principles](lessons/02-principles.md) | Factors, proof, sessions, recovery, delegated login |
-| 3 | [Threats](lessons/03-threats.md) | Eight attacks, each with an example and a defence |
-| 4 | [Exercises](lessons/04-exercises.md) | Practice tasks, with answers |
+| 1 | [**Wi-Fi security**](https://tractumbio.github.io/demystifying-auth/wifi.html) | Proving you know the password without ever sending it. WPA2, why a weak passphrase falls to an offline crack, and how WPA3 closes the hole. |
+| 2 | [**Face authentication**](https://tractumbio.github.io/demystifying-auth/biometrics.html) | Turning a face into 512 numbers and measuring sameness. Scary good, and the record is permanent. |
 
-## Run the examples
+Each walk follows the same shape: **the idea** in plain words, **the maths** in a
+few lines, and **the code** you can run (and that tries to break what it just built).
 
-Python 3.10 or later. Only the passkey example needs a package outside the standard library.
+## Run the code
+
+Each walk ends with a *Replicate it yourself* section. The short version:
+
+**Wi-Fi** — standard library only, Python 3.10+:
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python examples/password_storage.py     # run one example
-python -m unittest discover -s tests    # check them all
+python3 examples/wpa2_demo.py          # build a 4-way handshake, then crack it offline
+python3 examples/wpa2_online_guess.py  # why guessing at the router instead is hopeless
+python3 examples/wpa3_demo.py          # WPA3: the same key, and the offline attack dies
 ```
 
-| Example | Shows |
-|---|---|
-| [`password_storage.py`](examples/password_storage.py) | Why fast, unsalted hashes fall to a wordlist |
-| [`login_throttle.py`](examples/login_throttle.py) | Guessing limits and account enumeration |
-| [`challenge_response.py`](examples/challenge_response.py) | Replay, and how a nonce stops it |
-| [`totp.py`](examples/totp.py) | Authenticator-app codes from scratch (RFC 6238) |
-| [`sessions.py`](examples/sessions.py) | Session fixation |
-| [`signed_tokens.py`](examples/signed_tokens.py) | The JWT `alg: none` forgery |
-| [`pkce.py`](examples/pkce.py) | Stolen OAuth authorization codes |
-| [`passkey_origin.py`](examples/passkey_origin.py) | Why passkeys resist phishing when codes do not |
+**Faces** — needs a few packages and two pretrained models (the faces walk has the
+exact download lines):
+
+```bash
+pip install numpy opencv-python-headless onnxruntime
+# then follow "Replicate it yourself" on the faces page
+```
+
+## Build the site
+
+The pages are [Quarto](https://quarto.org) documents whose numbers and outputs are
+computed when the page is built, so nothing is pasted in. Executed cell outputs are
+cached in `_freeze/`, so a render or CI build reproduces the pages without re-running
+the heavy parts.
+
+```bash
+quarto render            # builds the static site into _site/
+quarto publish gh-pages  # deploys to GitHub Pages
+```
+
+Brand styling lives in `tractumbio.scss`.
+
+## Also in here
+
+The longer written course this grew out of: `lessons/` (timeline, principles,
+threats, exercises), extra `examples/` scripts (password storage, TOTP, sessions,
+JWT `alg: none`, PKCE, passkeys) with `tests/`, and a single-page build in
+`course.html`.
 
 ## Safety
 
-The examples run entirely in memory against made-up accounts. They are teaching models,
-not libraries: in production use a maintained authentication library or provider. Test only
-systems you own or have written permission to test.
-
-## Show-and-tell (Quarto)
-
-`show-and-tell.qmd` is the talk companion: prose, typeset maths, and live code
-cells whose numbers and outputs are computed when the page is built. It renders
-to a static site in `_site/`, ready for any static host.
-
-One-time setup (per machine):
-
-```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -e '.[notebook]'       # Jupyter engine, from pyproject.toml
-# Quarto CLI: https://quarto.org/docs/get-started/  (v1.5+)
-```
-
-Render and publish:
-
-```bash
-quarto render                      # builds _site/ (uses cached results in _freeze/)
-quarto publish gh-pages            # GitHub Pages, or:
-quarto publish netlify             # Netlify, or:
-# any other static host: deploy the contents of _site/
-```
-
-Committed `_freeze/` holds the executed cell outputs, so a publish or CI build
-reproduces the page without the Python venv. Delete `_freeze/` and re-render to
-refresh the numbers. Brand styling is in `tractumbio.scss`.
+Everything runs in memory against made-up accounts and networks. The scripts are
+teaching models, not libraries: in production, use a maintained authentication
+library or provider. Only ever test systems and networks you own, or have written
+permission to test.
