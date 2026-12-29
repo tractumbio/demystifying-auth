@@ -83,3 +83,8 @@ blockquote {
 
 // The ethics gate (callout-warning) gets the brand amber rule
 div.callout-warning.callout { border-left-color: $amber; }
+
+// Byline: show just the name with credentials underneath,
+// not Quarto's "Author / Affiliation / Published" labels
+.quarto-title-meta-heading { display: none; }
+.quarto-title-meta-contents { margin-bottom: .15rem; }

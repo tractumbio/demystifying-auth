@@ -3,8 +3,6 @@ title: "Part one · Wi-Fi: proving you know the password"
 subtitle: "A show-and-tell series about authentication."
 author:
   name: "Dr. Adrian Cioanca"
-  email: adrian@tractumbio.com
-  url: "https://tractumbio.com"
   affiliations:
     - name: "Data & AI Consultant · Neuroscientist · Founder"
 date: today
@@ -13,7 +11,7 @@ jupyter: python3
 ---
 
 ::: brand-links
-[tractumbio.com](https://tractumbio.com) · [LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio) · [adrian\@tractumbio.com](mailto:adrian@tractumbio.com)
+[LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio)
 :::
 
 Hacking has been in the news a lot lately. Woolworths is the one that caught my eye, another big retailer, another headline about customer data getting out. Every few weeks it's someone else. We've all got a dozen accounts tied to our real lives, and the thing standing between a stranger and all of it is one moment: a login screen asking *"is it really you?"*
@@ -444,3 +442,12 @@ python3 examples/wpa3_demo.py          # WPA3: same key, and the offline attack 
 ```
 
 Standard library only (Python 3.10+). Everything runs in memory against made-up networks. Test only what's yours.
+
+## The series
+
+*Demystifying authentication*, one method at a time.
+
+1. [**Wireless security: principles and threats**](wifi.qmd). Proving you know the password. *(you're here)*
+2. [**Face detection**](biometrics.qmd). Scary good, but the record is permanent.
+
+*All the code and the write-ups live on GitHub: [tractumbio/passwords-to-passkeys](https://github.com/tractumbio/passwords-to-passkeys).*

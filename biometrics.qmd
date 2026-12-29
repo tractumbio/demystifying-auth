@@ -3,8 +3,6 @@ title: "Part two · Your face: are you actually you?"
 subtitle: "A show-and-tell series about authentication."
 author:
   name: "Dr. Adrian Cioanca"
-  email: adrian@tractumbio.com
-  url: "https://tractumbio.com"
   affiliations:
     - name: "Data & AI Consultant · Neuroscientist · Founder"
 date: today
@@ -12,7 +10,7 @@ date-format: long
 ---
 
 ::: brand-links
-[tractumbio.com](https://tractumbio.com) · [LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio) · [adrian\@tractumbio.com](mailto:adrian@tractumbio.com)
+[LinkedIn](https://www.linkedin.com/in/adrian-c-58743b25a) · [Google Scholar](https://scholar.google.com/citations?user=m-zNPssAAAAJ) · [GitHub](https://github.com/tractumbio)
 :::
 
 Part one was about a secret you *know*: the wifi password. This one is about something you *are*: your face. The question changes shape completely.
@@ -250,3 +248,12 @@ That's exactly why a face should never be a secret you *send*. It belongs as a *
 Which is the next question. What is that key, and how does signing with it prove who you are to a server that has never seen your face?
 
 *To be continued.*
+
+## The series
+
+*Demystifying authentication*, one method at a time.
+
+1. [**Wireless security: principles and threats**](wifi.qmd). Proving you know the password.
+2. [**Face detection**](biometrics.qmd). Scary good, but the record is permanent. *(you're here)*
+
+*All the code and the write-ups live on GitHub: [tractumbio/passwords-to-passkeys](https://github.com/tractumbio/passwords-to-passkeys).*
