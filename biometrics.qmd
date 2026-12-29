@@ -156,13 +156,13 @@ Nobody told the model they're related. Their faces simply share real structure, 
 
 ## Finding me in the wild
 
-Everything so far used portraits I chose. Here's the uncomfortable version. I searched my own name, took the first handful of images off the web, and fed them in cold. No training, no tuning. Just photos of me that other people had posted: different years, different lighting, different cameras.
+Everything so far used portraits I chose. Here's the uncomfortable version. I searched my own name and fed in the first handful of images that came back, cold. No training, no tuning. And these weren't careful headshots. They were just whatever the internet had on me, scattered across more than a decade: a random snap from my honours year in 2015, an award ceremony right after the COVID lockdowns (which explains the hair), odd university, event and startup photos from the years in between. Different cameras, different settings, a different haircut in nearly every one.
 
-Every one of them matched. Three different web photos of me, each scored against a single reference:
+Every single one matched:
 
-![Different photos of me from the web, all matched to one reference.](talk/img/bio/bio-me-web.png)
+![Random photos of me from across the years, each matched to one LinkedIn reference. Honours in 2015, an award just after COVID, and a current headshot.](talk/img/bio/bio-me-web.png)
 
-They came in at 0.73, 0.77, and right up to 0.98 for one that was nearly the same shot. Meanwhile the images that were *not* me (a different person who shares my name, a couple of junk thumbnails) all sat below 0.17. On the first try, with no setup, the model sorted every photo of me from everyone else.
+They came in at 0.73, 0.77, and right up to 0.98 for one that was nearly the same shot. Meanwhile the images that were *not* me (a different person who shares my name, a couple of junk thumbnails) all sat below 0.17. On the first try, with no setup, a photo of a student in 2015 and a photo of me now landed on the same point, and everyone else landed nowhere near it.
 
 And it doesn't need me alone in the frame. Give it a group photo and it finds every face, compares each to my reference, and picks me out:
 
