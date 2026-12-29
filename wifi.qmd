@@ -439,7 +439,7 @@ Everything in this walk runs on your own machine: standard library only (Python 
 
 ``` bash
 git clone https://github.com/tractumbio/demystifying-auth
-cd passwords-to-passkeys
+cd demystifying-auth
 ```
 
 **Run the three demos, in order.**

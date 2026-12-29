@@ -204,7 +204,7 @@ The whole pipeline is a few lines once the models are loaded. Point it at any fa
 
 ``` bash
 git clone https://github.com/tractumbio/demystifying-auth
-cd passwords-to-passkeys
+cd demystifying-auth
 pip install numpy opencv-python-headless onnxruntime
 
 # yunet (finds the face + 5 landmarks):
