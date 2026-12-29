@@ -200,39 +200,44 @@ And that's one phone, in one hand, answering for one person. The next question i
 
 The whole pipeline is a few lines once the models are loaded. Point it at any faces you are free to use and see what it says.
 
-**Get the code and models.**
+**Get the code and models.** The write-ups and the wifi scripts live in the repo; the face pipeline is the short script below. It needs a few packages and two pretrained models, downloaded once and named to match the script.
 
 ``` bash
 git clone https://github.com/tractumbio/passwords-to-passkeys
 cd passwords-to-passkeys
 pip install numpy opencv-python-headless onnxruntime
-# Two pretrained models, downloaded once:
-#   arcface (a face -> 512 numbers)  : github.com/onnx/models  (vision/body_analysis/arcface)
-#   yunet   (finds the face + landmarks) : github.com/opencv/opencv_zoo (models/face_detection_yunet)
+
+# yunet (finds the face + 5 landmarks):
+curl -L -o yunet.onnx \
+  https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+# arcface (turns a face into 512 numbers):
+curl -L -o arcface.onnx \
+  https://github.com/onnx/models/raw/main/validated/vision/body_analysis/arcface/model/arcfaceresnet100-8.onnx
 ```
 
-**Run it.** The whole thing is two functions: turn a face into 512 numbers, then compare two faces.
+**Run it.** Save this as `faces.py`, put a few photos you are free to use beside it, and run `python3 faces.py`. It is two functions: turn a face into 512 numbers, then compare two faces.
 
 ``` python
 import numpy as np, cv2, onnxruntime as ort
 
-arc = ort.InferenceSession("arcface.onnx")          # 112x112 face -> 512 numbers
-det = cv2.FaceDetectorYN.create("yunet.onnx", "", (320, 320), 0.6, 0.3, 5000)
+arc = ort.InferenceSession("arcface.onnx", providers=["CPUExecutionProvider"])  # 112x112 face -> 512 numbers
+det = cv2.FaceDetectorYN.create("yunet.onnx", "", (320, 320), 0.6, 0.3, 5000)   # finds the face + 5 landmarks
 
-# Where the eyes, nose and mouth should end up in the 112x112 crop:
-REF = np.float32([[38.29,51.70],[73.53,51.50],[56.03,71.74],[41.55,92.37],[70.73,92.20]])
+# Where the eyes, nose and mouth should land in the 112x112 crop:
+REF = np.float32([[38.2946, 51.6963], [73.5318, 51.5014], [56.0252, 71.7366],
+                  [41.5493, 92.3655], [70.7299, 92.2041]])
 
 def embedding(path):
     img = cv2.imread(path); h, w = img.shape[:2]
-    det.setInputSize((w, h)); _, faces = det.detect(img)       # find the face
-    pts = max(faces, key=lambda f: f[-1])[4:14].reshape(5, 2)  # its 5 landmarks
-    M, _ = cv2.estimateAffinePartial2D(pts.astype(np.float32), REF)
-    face = cv2.warpAffine(img, M, (112, 112))                  # line it up
-    rgb  = cv2.cvtColor(face, cv2.COLOR_BGR2RGB).astype(np.float32)
-    v = arc.run(None, {arc.get_inputs()[0].name: np.transpose(rgb, (2,0,1))[None]})[0][0]
-    return v / np.linalg.norm(v)                               # the 512-number fingerprint
+    det.setInputSize((w, h)); _, faces = det.detect(img)                 # find the face
+    pts = max(faces, key=lambda f: f[-1])[4:14].reshape(5, 2)            # its 5 landmarks
+    M, _ = cv2.estimateAffinePartial2D(pts.astype(np.float32), REF, method=cv2.LMEDS)
+    face = cv2.warpAffine(img, M, (112, 112))                            # line it up
+    rgb  = cv2.cvtColor(face, cv2.COLOR_BGR2RGB).astype(np.float32)      # raw 0-255 RGB
+    v = arc.run(None, {arc.get_inputs()[0].name: np.transpose(rgb, (2, 0, 1))[None]})[0][0]
+    return v / np.linalg.norm(v)                                         # the 512-number fingerprint
 
-def similarity(a, b):      # 1.0 = same direction, 0.0 = unrelated
+def similarity(a, b):          # 1.0 = same direction, 0.0 = unrelated
     return float(embedding(a) @ embedding(b))
 
 print(similarity("me_1.jpg", "me_2.jpg"))   # same person  -> ~0.8
