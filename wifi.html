@@ -178,7 +178,7 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/tractumbio/passwords-to-passkeys"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+    <a class="nav-link" href="https://github.com/tractumbio/demystifying-auth"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -306,7 +306,7 @@ window.Quarto = {
 </ol>
 <p>The password is in none of those messages. Only two random numbers and a short <strong>tag</strong> cross the air, and the tag is useless next time because the random number changes.</p>
 <p>So why can’t someone listening just work the tag back to the password? Because the key comes from a <strong>scramble</strong>: a one-way step that turns a password into a number, easy to run forwards but impossible to run backwards. It is also deliberately slow, which will matter in a minute. For <code>adrian1811</code> on <code>Adrian</code> it gives one 77-digit number:</p>
-<div id="0222ff45" class="cell" data-execution_count="1">
+<div id="d17e6c6f" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
 <pre><code>password : adrian1811
 jumble   : 72f65dd1f3d35a3ba62f5ea3437e422fe520b4ebe57af57bf554da616316d78b
@@ -328,7 +328,7 @@ number   : 519989566391447880162583149181987360790395563461962995975773039441400
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="b67fc482" class="cell" data-execution_count="2">
+<div id="064a0edb" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib, hmac</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># password  -&gt;  hash  -&gt;  number</span></span>
@@ -367,7 +367,7 @@ same number?     True</code></pre>
 <h2 class="anchored" data-anchor-id="breaking-the-password">Breaking the password</h2>
 <p>Since nothing in that exchange can be reversed, the only way in is to <strong>guess</strong>, as fast as your computer allows.</p>
 <p>The obvious move is to try passwords at the modem itself. That gets you nowhere: every attempt is a slow round-trip, and the modem can lock you out. A 12-character passphrase this way would take roughly <span class="math inline">\(3\times10^{15}\)</span> years. Nobody does it. Here is <a href="examples/wpa2_online_guess.py"><code>wpa2_online_guess.py</code></a> trying it:</p>
-<div id="ded96c6a" class="cell" data-execution_count="3">
+<div id="3c2d6ea7" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-stdout">
 <pre><code>Trying common passwords directly at the router...
 
@@ -429,7 +429,7 @@ Bound*****   2     75      WPA2 WPA3</code></pre>
      * P2P-device</code></pre>
 <p>So on this laptop the capture can’t run at all. That is not a safeguard. A card that can listen is a commodity: anyone with bad intent can buy a small USB wifi adapter for under $50 AUD, plug it in, and the capture works. The hardware was never the hard part.</p>
 <p>If you can’t listen, and the network is your own, there is an honest shortcut. I know the password, so I can rebuild a valid handshake from the network’s own values and write it in the exact format the cracker expects. Same math a sniffed handshake would face, just built rather than captured:</p>
-<div id="cdfc4fdc" class="cell" data-execution_count="4">
+<div id="af7a9930" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib, hmac, os</span>
@@ -456,7 +456,7 @@ Bound*****   2     75      WPA2 WPA3</code></pre>
 <span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>                                       ssid.encode().<span class="bu">hex</span>(), anonce.<span class="bu">hex</span>(), eapol.<span class="bu">hex</span>()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>WPA*02*d5c973f980a36934ac7ab229336d2019*de11be5500a1*de11be5500c2*41647269616e*8e91416df42d07c01df46e8bde7b4566c5abe9f1709c8ef4f41691e29608af5f*0103007502010a00100000000000000001a673aaca1504675b8f28faacec2d6c93bd3f2a52d360c7bdb0163c4ed0867c29000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001630140100000fac040100000fac040100000fac020000*00</code></pre>
+<pre><code>WPA*02*75da5d0bdf725a39f680ae74053ff1f8*de11be5500a1*de11be5500c2*41647269616e*806dda7ead8b1ea7efda062eeab5be3d2f2e026edd896109d1c57f9b6ebbd69e*0103007502010a0010000000000000000158af81abe742fa0ebd77bbcb94f14874de30456c03edab5663e8874019a23c0e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001630140100000fac040100000fac040100000fac020000*00</code></pre>
 </div>
 </div>
 <p>That one line goes into a file, <code>adrian.22000</code>: it holds the two addresses, the two randoms, the handshake frame and the tag, and no password.</p>
@@ -480,7 +480,7 @@ Speed.#01........: 30795 H/s (0.06ms)</code></pre>
 </div>
 <p>The guessing itself was a fraction of a second. Same tool, same math a sniffed handshake would face, just fed from a file I built rather than one I captured.</p>
 <p>The offline guess is only a few lines in plain Python too (<a href="examples/wpa2_demo.py"><code>wpa2_demo.py</code></a> is the full version):</p>
-<div id="07b9aed2" class="cell" data-execution_count="5">
+<div id="39eb1a9d" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib, hmac</span>
@@ -609,14 +609,14 @@ K &amp;= \text{PWE}^{\,a \cdot b} &amp;&amp;\text{same both sides, since } a \cd
 \]</span></p>
 <p>It’s Diffie-Hellman, anchored to the password. A listener sees the commitments, but turning them into <span class="math inline">\(K\)</span> is the Diffie-Hellman problem, hard. (Real WPA3 does this on an elliptic curve; the idea is identical.)</p>
 <p>A worked example makes it concrete. Real WPA3 uses enormous numbers, but shrink them right down and you can do the whole thing by hand. Everything is modulo the prime <span class="math inline">\(p = 23\)</span>, and the password gives the base <span class="math inline">\(\text{PWE} = 5\)</span>. Each side picks a secret and sends a commitment:</p>
-<div id="0d3235c3" class="cell" data-execution_count="6">
+<div id="f2030a0c" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>A = 5^6 mod 23 = 8
 B = 5^15 mod 23 = 19</code></pre>
 </div>
 </div>
 <p>They swap <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, and each raises the other’s number to their own secret:</p>
-<div id="bc7111aa" class="cell" data-execution_count="7">
+<div id="741c081a" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-stdout">
 <pre><code>Alice: K = 19^6 mod 23 = 2
 Bob:   K = 8^15 mod 23 = 2
@@ -625,7 +625,7 @@ same key, never sent: True</code></pre>
 </div>
 <p>Both land on the same number, and it never crosses the air, because <span class="math inline">\(B^{a}\)</span> and <span class="math inline">\(A^{b}\)</span> are both just <span class="math inline">\(5^{\,a \cdot b}\)</span>. A listener has <span class="math inline">\(23\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(8\)</span> and <span class="math inline">\(19\)</span>. To get the key they need the secret <span class="math inline">\(6\)</span> or <span class="math inline">\(15\)</span> back out of <span class="math inline">\(5^{6}\)</span> or <span class="math inline">\(5^{15}\)</span>. With numbers this small that’s a moment’s work. With the hundreds-of-digits numbers real WPA3 uses, it’s the discrete-log problem, and nobody can do it.</p>
 <p>Run the full exchange and the old attack falls flat. Matching passwords agree on a key, a wrong password is refused, and the WPA2 offline grind confirms nothing here, not even the correct password (<a href="examples/wpa3_demo.py"><code>examples/wpa3_demo.py</code></a>):</p>
-<div id="c05f986d" class="cell" data-execution_count="8">
+<div id="9eec7a3d" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-stdout">
 <pre><code>Same password on both sides -&gt; key agreed, connection made: True
 Different passwords        -&gt; handshake refused:           True
@@ -706,7 +706,7 @@ get a fighting chance.
 <h2 class="anchored" data-anchor-id="replicate-it-yourself">Replicate it yourself</h2>
 <p>Everything in this walk runs on your own machine: standard library only (Python 3.10+), in memory, against made-up networks. Nothing here touches a real router.</p>
 <p><strong>Get the code.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/tractumbio/passwords-to-passkeys</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/tractumbio/demystifying-auth</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> passwords-to-passkeys</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Run the three demos, in order.</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> examples/wpa2_demo.py          <span class="co"># build a 4-way handshake, then crack it offline</span></span>
@@ -812,7 +812,7 @@ get a fighting chance.
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/tractumbio\.github\.io\/passwords-to-passkeys\/");
+        var filterRegex = new RegExp("https:\/\/tractumbio\.github\.io\/demystifying-auth\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the

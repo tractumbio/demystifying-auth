@@ -1,1 +1,1 @@
-Sitemap: https://tractumbio.github.io/passwords-to-passkeys/sitemap.xml
+Sitemap: https://tractumbio.github.io/demystifying-auth/sitemap.xml
