@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is it really you?</title>
 <style>
-:root{--u:min(1vw,1.7778vh);--ink:#14213a;--paper:#f3f5f7;--sun:#ffc83d;color-scheme:light}
+:root{--u:min(1vw,1.7778vh);--ink:#0E2038;--paper:#F9FBF8;--sun:#2463A7;--teal:#22716C;--amber:#8F6414;--bright:#6AA6E8;color-scheme:light}
 @media (orientation:portrait){:root{--u:min(1.7vw,1.2vh)}}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
@@ -14,36 +14,36 @@ body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--
 .slide.on{display:flex}
 .slide p.big{font-size:calc(var(--u)*5.4);line-height:1.14;font-weight:600;letter-spacing:-.015em;max-width:15.5em;text-wrap:balance}
 .situation{background:var(--ink);color:#fff}
-.principle{background:var(--sun)}
+.principle{background:var(--sun);color:#fff}
 .principle .n{font-size:calc(var(--u)*9);font-weight:700;line-height:1;margin-bottom:calc(var(--u)*2)}
 .principle p.big{font-size:calc(var(--u)*6.4);font-weight:700}
 .laptop{align-items:center;text-align:center;gap:calc(var(--u)*3)}
 .laptop p.big{font-size:calc(var(--u)*4.4)}
 .machine{width:calc(var(--u)*46)}
-.screen{height:calc(var(--u)*27);background:var(--ink);color:#fff;border:calc(var(--u)*.9) solid #2c3b57;border-radius:calc(var(--u)*1.4) calc(var(--u)*1.4) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*2.1);line-height:1.3;padding:calc(var(--u)*2)}
+.screen{height:calc(var(--u)*27);background:var(--ink);color:#fff;border:calc(var(--u)*.9) solid #263B57;border-radius:calc(var(--u)*1.4) calc(var(--u)*1.4) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*2.1);line-height:1.3;padding:calc(var(--u)*2)}
 .base{height:calc(var(--u)*1.7);margin:0 calc(var(--u)*-4);background:#a9b4c3;border-radius:0 0 calc(var(--u)*1.7) calc(var(--u)*1.7)}
 .row span:last-child{white-space:nowrap}
 .row{width:92%;display:flex;justify-content:space-between;gap:1em;border-bottom:1px solid #4a5a78;padding-bottom:.45em;text-align:left}
 .field{width:62%;background:#fff;color:var(--ink);border-radius:calc(var(--u)*.5);padding:.45em .7em;text-align:left}
-.ask{font-size:calc(var(--u)*3.6);font-weight:700;color:var(--sun)}
+.ask{font-size:calc(var(--u)*3.6);font-weight:700;color:var(--bright)}
 .schema{align-items:center;justify-content:flex-start;text-align:center;padding-top:calc(var(--u)*4.5)}
 .schema p.big{font-size:calc(var(--u)*4)}
 .schema svg{width:min(calc(var(--u)*76),90vw);height:auto;margin-top:calc(var(--u)*2.5)}
 .code{background:var(--ink);color:#e7ecf2;justify-content:center}
-.code .cap{font-size:calc(var(--u)*3);font-weight:600;color:var(--sun);margin-bottom:calc(var(--u)*2.5)}
-.code pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(var(--u)*1.95);line-height:1.5;background:#0c1626;border:1px solid #2c3b57;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.6);overflow:auto;max-width:100%;white-space:pre}
-.code pre .k{color:#ffc83d}.code pre .c{color:#7d8ba3}.code .foot{margin-top:calc(var(--u)*2.2);font-size:calc(var(--u)*2.2);color:#aab6c6}
+.code .cap{font-size:calc(var(--u)*3);font-weight:600;color:var(--bright);margin-bottom:calc(var(--u)*2.5)}
+.code pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(var(--u)*1.95);line-height:1.5;background:#0A1A2E;border:1px solid #263B57;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.6);overflow:auto;max-width:100%;white-space:pre}
+.code pre .k{color:#D9AD5E}.code pre .c{color:#8FA2B6}.code .foot{margin-top:calc(var(--u)*2.2);font-size:calc(var(--u)*2.2);color:#C6D4E2}
 .pipe{align-items:stretch;justify-content:center;padding-top:calc(var(--u)*5)}
 .pipe ol{list-style:none;padding:0;margin-top:calc(var(--u)*1.6);counter-reset:s;display:flex;flex-direction:column;gap:calc(var(--u)*1.25)}
 .pipe li{counter-increment:s;display:flex;align-items:flex-start;gap:calc(var(--u)*2);font-size:calc(var(--u)*2.95);line-height:1.28}
 .pipe li>div{flex:1}
 .pipe li::before{content:counter(s);flex:none;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--ink);color:#fff;font-size:calc(var(--u)*2.3);font-weight:700;margin-top:.1em}
 .pipe li b{font-weight:700}.pipe li span{color:#5a6a85}
-.gate{background:#7a1020;color:#fff;align-items:center;text-align:center}
-.gate p.big{font-size:calc(var(--u)*5.2)}.gate .sub{margin-top:calc(var(--u)*3);font-size:calc(var(--u)*2.8);max-width:22em;line-height:1.45;color:#ffd0d6}
+.gate{background:var(--ink);color:#F4F8FC;align-items:center;text-align:center;border-top:calc(var(--u)*1.3) solid var(--amber)}
+.gate p.big{font-size:calc(var(--u)*5.2);color:#D9AD5E}.gate .sub{margin-top:calc(var(--u)*3);font-size:calc(var(--u)*2.8);max-width:22em;line-height:1.45;color:#C6D4E2}
 .noq svg{margin-top:calc(var(--u)*6)}
 .schema .q{position:absolute;left:0;right:0;bottom:calc(var(--u)*5);font-size:calc(var(--u)*3.4);font-weight:700}
-.schema .q span{background:var(--sun);padding:.25em .7em;border-radius:.3em}
+.schema .q span{background:var(--teal);color:#fff;padding:.25em .7em;border-radius:.3em}
 @media (orientation:portrait){.schema svg{margin-top:16vh}.schema .q{bottom:16vh}}
 .recap ol{list-style:none;padding:0;font-size:calc(var(--u)*3.1);line-height:1.25;font-weight:600}
 .recap li{padding-left:1.5em;text-indent:-1.5em;margin:.38em 0}
@@ -62,36 +62,36 @@ body.notes{background:#fff;overflow:auto;padding:28px;font-size:22px;line-height
 <body>
 <script>
 // Line drawings, all on a 1000 x 400 canvas.
-const svg = body => `<svg viewBox="0 0 1000 400" aria-hidden="true" fill="none" stroke="#14213a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" font-family="inherit">${body}</svg>`;
+const svg = body => `<svg viewBox="0 0 1000 400" aria-hidden="true" fill="none" stroke="#0E2038" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" font-family="inherit">${body}</svg>`;
 const at_ = (x, y, body, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${body}</g>`;
-const words = (x, y, size, t) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="600" text-anchor="middle" fill="#14213a" stroke="none">${t}</text>`;
-const dots = (x, y, n, gap, r) => Array.from({length: n}, (_, i) => `<circle cx="${x + i * gap}" cy="${y}" r="${r}" fill="#14213a" stroke="none"/>`).join("");
+const words = (x, y, size, t, c = "#0E2038") => `<text x="${x}" y="${y}" font-size="${size}" font-weight="600" text-anchor="middle" fill="${c}" stroke="none">${t}</text>`;
+const dots = (x, y, n, gap, r, c = "#0E2038") => Array.from({length: n}, (_, i) => `<circle cx="${x + i * gap}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`).join("");
 const field = `<rect width="420" height="100" rx="14" fill="#fff"/>${dots(48, 50, 8, 38, 9)}<path d="M362 28v44"/>`;
 const plus = `<path d="M-24 0h48M0-24v48"/>`;
-const phone = `<rect width="190" height="340" rx="28" fill="#fff"/><path d="M75 28h40"/><rect x="22" y="112" width="146" height="96" rx="14" fill="#ffc83d"/>${words(95, 171, 29, "482 913")}<path d="M70 310h50"/>`;
+const phone = `<rect width="190" height="340" rx="28" fill="#fff"/><path d="M75 28h40"/><rect x="22" y="112" width="146" height="96" rx="14" fill="#2463A7"/>${words(95, 171, 29, "482 913", "#fff")}<path d="M70 310h50"/>`;
 const finger = `<path d="M-84 60C-100-20-70-110 0-110S100-20 84 60"/><path d="M-56 92C-74 10-54-76 0-76S74 10 56 92"/><path d="M-28 112C-44 30-34-42 0-42S44 30 28 112"/><path d="M0-8v128"/>`;
-const face = `<path d="M-120-70v-50h50M120-70v-50h-50M-120 70v50h50M120 70v50h-50"/><circle cx="-38" cy="-28" r="7" fill="#14213a"/><circle cx="38" cy="-28" r="7" fill="#14213a"/><path d="M0-24v36h-12M-42 46q42 36 84 0"/>`;
-const door = (icon, name) => `<rect width="210" height="310" rx="10" fill="#fff"/>${at_(105, 100, icon)}<rect x="28" y="196" width="154" height="48" rx="8" fill="#ffc83d"/>${dots(56, 220, 5, 24, 6)}${words(105, 366, 36, name)}`;
+const face = `<path d="M-120-70v-50h50M120-70v-50h-50M-120 70v50h50M120 70v50h-50"/><circle cx="-38" cy="-28" r="7" fill="#0E2038"/><circle cx="38" cy="-28" r="7" fill="#0E2038"/><path d="M0-24v36h-12M-42 46q42 36 84 0"/>`;
+const door = (icon, name) => `<rect width="210" height="310" rx="10" fill="#fff"/>${at_(105, 100, icon)}<rect x="28" y="196" width="154" height="48" rx="8" fill="#2463A7"/>${dots(56, 220, 5, 24, 6, "#fff")}${words(105, 366, 36, name)}`;
 const mail = `<rect x="-58" y="-40" width="116" height="80" rx="8"/><path d="M-54-34L0 10l54-44"/>`;
-const wifi = `<path d="M-62-14q62-56 124 0M-38 12q38-34 76 0"/><circle cx="0" cy="38" r="8" fill="#14213a"/>`;
+const wifi = `<path d="M-62-14q62-56 124 0M-38 12q38-34 76 0"/><circle cx="0" cy="38" r="8" fill="#0E2038"/>`;
 const bank = `<path d="M-60-12L0-48l60 36zM-56 44H56M-40-4v40M0-4v40M40-4v40"/>`;
 
 const arrow = `<path d="M0 0h70M48-20l22 20-22 20"/>`;
-const box = `<rect width="220" height="220" rx="16" fill="#14213a"/><text x="110" y="152" font-size="130" font-weight="700" text-anchor="middle" fill="#ffc83d" stroke="none">?</text>`;
+const box = `<rect width="220" height="220" rx="16" fill="#0E2038"/><text x="110" y="152" font-size="130" font-weight="700" text-anchor="middle" fill="#6AA6E8" stroke="none">?</text>`;
 const tick = `<circle r="62" fill="#fff"/><path d="M-28 2l20 22 38-44"/>`;
-const notebook = `<rect width="330" height="370" rx="14" fill="#fff"/><path d="M62 0v370M-14 60h34M-14 143h34M-14 226h34M-14 309h34"/><path d="M96 66h180M96 116h140M96 254h190M96 304h110" stroke-width="5"/><rect x="92" y="150" width="200" height="66" rx="8" fill="#ffc83d" stroke="none"/>${words(192, 195, 34, "why??")}`;
+const notebook = `<rect width="330" height="370" rx="14" fill="#fff"/><path d="M62 0v370M-14 60h34M-14 143h34M-14 226h34M-14 309h34"/><path d="M96 66h180M96 116h140M96 254h190M96 304h110" stroke-width="5"/><rect x="92" y="150" width="200" height="66" rx="8" fill="#2463A7" stroke="none"/>${words(192, 195, 34, "why??")}`;
 const pencil = `<path d="M0 0l22-62L176-216l40 40L62-22zM22-62l40 40M146-186l40 40" fill="#fff"/>`;
-const step = (icon, name, sub) => `<rect width="270" height="220" rx="14" fill="#fff"/>${at_(135, 110, icon)}${words(135, 288, 42, name)}<text x="135" y="336" font-size="30" text-anchor="middle" fill="#14213a" stroke="none">${sub}</text>`;
-const bulb = `<path d="M-26 34c0-22-28-32-28-66a54 54 0 0 1 108 0c0 34-28 44-28 66z" fill="#ffc83d"/><path d="M-22 54h44M-12 74h24"/>`;
-const maths = `<text y="24" font-size="68" font-weight="600" text-anchor="middle" fill="#14213a" stroke="none">y = f(x)</text>`;
-const terminal = `<rect x="-92" y="-66" width="184" height="132" rx="10" fill="#14213a"/><path d="M-62-26l26 24-26 24M-18 26h50" stroke="#ffc83d"/>`;
+const step = (icon, name, sub) => `<rect width="270" height="220" rx="14" fill="#fff"/>${at_(135, 110, icon)}${words(135, 288, 42, name)}<text x="135" y="336" font-size="30" text-anchor="middle" fill="#0E2038" stroke="none">${sub}</text>`;
+const bulb = `<path d="M-26 34c0-22-28-32-28-66a54 54 0 0 1 108 0c0 34-28 44-28 66z" fill="#8F6414"/><path d="M-22 54h44M-12 74h24"/>`;
+const maths = `<text y="24" font-size="68" font-weight="600" text-anchor="middle" fill="#0E2038" stroke="none">y = f(x)</text>`;
+const terminal = `<rect x="-92" y="-66" width="184" height="132" rx="10" fill="#0E2038"/><path d="M-62-26l26 24-26 24M-18 26h50" stroke="#6AA6E8"/>`;
 
 const person = (name, fill = "#fff") => `<circle cy="-46" r="34" fill="${fill}"/><path d="M-62 70c0-46 24-68 62-68s62 22 62 68z" fill="${fill}"/>${words(0, 116, 32, name)}`;
-const router = `<path d="M-58-20v-74M58-20v-74"/><rect x="-100" y="-20" width="200" height="74" rx="12" fill="#fff"/><circle cx="-62" cy="17" r="7" fill="#14213a"/><circle cx="-32" cy="17" r="7" fill="#14213a"/><path d="M-30-84q30-26 60 0M-14-62q14-12 28 0"/>${words(0, 104, 32, "Wifi")}`;
-const pass = `<rect width="190" height="64" rx="10" fill="#ffc83d"/>${dots(35, 32, 6, 24, 7)}`;
+const router = `<path d="M-58-20v-74M58-20v-74"/><rect x="-100" y="-20" width="200" height="74" rx="12" fill="#fff"/><circle cx="-62" cy="17" r="7" fill="#0E2038"/><circle cx="-32" cy="17" r="7" fill="#0E2038"/><path d="M-30-84q30-26 60 0M-14-62q14-12 28 0"/>${words(0, 104, 32, "Wifi")}`;
+const pass = `<rect width="190" height="64" rx="10" fill="#2463A7"/>${dots(35, 32, 6, 24, 7, "#fff")}`;
 const waves = `<path d="M0-34q22 34 0 68M30-58q38 58 0 116M60-82q54 82 0 164"/>`;
 
-const lock = `<rect x="-55" y="-10" width="110" height="90" rx="12" fill="#ffc83d"/><path d="M-34-10v-28a34 34 0 0 1 68 0v28" fill="none"/><circle cy="30" r="9" fill="#14213a"/>`;
+const lock = `<rect x="-55" y="-10" width="110" height="90" rx="12" fill="#2463A7"/><path d="M-34-10v-28a34 34 0 0 1 68 0v28" fill="none"/><circle cy="30" r="9" fill="#fff"/>`;
 const dblarrow = `<path d="M-90-16h180M70-34l22 18-22 18M-90 16h180M-70 34l-22-18 22-18"/>`;
 const card = (head, big, sub, fill, ink) => `<rect width="420" height="300" rx="18" fill="${fill}"/><text x="210" y="62" font-size="30" font-weight="700" text-anchor="middle" fill="${ink}" stroke="none">${head}</text><text x="210" y="170" font-size="54" font-weight="800" text-anchor="middle" fill="${ink}" stroke="none">${big}</text><text x="210" y="234" font-size="27" text-anchor="middle" fill="${ink}" stroke="none">${sub}</text>`;
 // EDIT HERE. One entry is one slide: text is what the audience sees, notes are for you.
@@ -120,37 +120,37 @@ const slides = [
   notes:"“Let’s start with the simplest lock: the wifi at home. You want to come in, and it has one question: do you know the password?”"},
  {type:"schema", q:"Do you know the password?", text:"It doesn’t ask who you are.", art:svg([["You", 110], ["A guest", 300], ["A neighbour", 490]].map(([n, x]) => at_(x, 130, person(n)) + at_(x - 66, 268, pass, .7)).join("") + at_(610, 170, arrow, 1.3) + at_(840, 170, router)),
   notes:"“Notice what it does not ask. It doesn’t ask who you are. You, a guest, the neighbour you gave it to two years ago: same password, same answer. Come in.” If someone mentions the office: work wifi often does ask who you are, with a login for each person. Home wifi doesn’t."},
- {type:"schema", q:false, text:"But wifi is radio. Anyone nearby can listen.", art:svg(at_(130, 130, person("You")) + at_(240, 130, waves) + at_(400, 98, pass) + at_(640, 130, arrow) + at_(860, 130, router) + at_(495, 178, `<path d="M0 0v36" stroke-dasharray="1 17"/>`) + at_(495, 302, person("A stranger", "#ffc83d"), .8)),
+ {type:"schema", q:false, text:"But wifi is radio. Anyone nearby can listen.", art:svg(at_(130, 130, person("You")) + at_(240, 130, waves) + at_(400, 98, pass) + at_(640, 130, arrow) + at_(860, 130, router) + at_(495, 178, `<path d="M0 0v36" stroke-dasharray="1 17"/>`) + at_(495, 302, person("A stranger", "#8F6414"), .8)),
   notes:"“So why not just send the password? Because wifi is radio. It goes through the wall and into the street. If you say the password out loud, everyone nearby has it.”"},
  {type:"principle", text:"Prove you know it, without saying it.",
   notes:"“So that’s the problem. You have to prove you know the password, without ever saying it. How?” Pause. Let them think about it before you saying it.”"},
 
  {type:"principle", text:"WPA2: mix, don’t send.", n:"",
   notes:"Story one, the idea. “WPA2 is the answer most wifi has used since 2004. Here’s the trick.”"},
- {type:"schema", q:false, text:"The router sends a random number. Each time.", art:svg(at_(120, 130, person("You")) + at_(430, 110, `<rect width="150" height="80" rx="10" fill="#ffc83d"/>${words(75, 54, 34, "739…")}`) + at_(360, 130, arrow + at_(0,0,"",1), 1) + at_(640, 130, arrow, 1) + at_(840, 130, router)),
+ {type:"schema", q:false, text:"The router sends a random number. Each time.", art:svg(at_(120, 130, person("You")) + at_(430, 110, `<rect width="150" height="80" rx="10" fill="#2463A7"/>${words(75, 54, 34, "739…")}`) + at_(360, 130, arrow + at_(0,0,"",1), 1) + at_(640, 130, arrow, 1) + at_(840, 130, router)),
   notes:"“The router picks a fresh random number and sends it over. A different one every single time you connect.”"},
- {type:"schema", q:false, text:"Both mix it with the password. Compare the result.", art:svg(at_(250, 60, `<rect width="500" height="120" rx="16" fill="#fff"/>${words(250, 58, 32, "password + random")}${words(250, 104, 30, "↓ one-way mix")}`) + at_(250, 240, `<rect width="500" height="70" rx="12" fill="#ffc83d"/>${words(250, 46, 30, "a4f9c0…  =  a4f9c0?")}`)),
+ {type:"schema", q:false, text:"Both mix it with the password. Compare the result.", art:svg(at_(250, 60, `<rect width="500" height="120" rx="16" fill="#fff"/>${words(250, 58, 32, "password + random")}${words(250, 104, 30, "↓ one-way mix")}`) + at_(250, 240, `<rect width="500" height="70" rx="12" fill="#2463A7"/>${words(250, 46, 30, "a4f9c0…  =  a4f9c0?")}`)),
   notes:"“Both sides mix the password with that random number, the same way. They compare the results. Match? You know the password. But here’s the point: the password itself never crossed the air. Only the mixed result did, and it’s useless next time because next time the random number is different.”"},
- {type:"code", cap:"The math, in three lines", code:'<span class="c"># turn the password into a key — deliberately slow (4096 rounds)</span>\nkey = pbkdf2_sha1(password, network_name, <span class="k">4096</span>)\n\n<span class="c"># mix the key with both random numbers, then tag the message</span>\nsession = mix(key, router_random, your_random)\ntag     = hmac(session, message)   <span class="c"># one-way: can\u2019t reverse</span>', foot:"That’s the whole handshake. The password is in <b>key</b>, and <b>key</b> never leaves your device.",
-  notes:"Walk the three lines slowly. 1) PBKDF2 turns the password into a key, and it’s slow on purpose — that slowness is what makes guessing expensive later. 2) mix brings in both random numbers. 3) hmac makes a one-way tag. You can check a tag, but you can’t run it backwards to get the key. Don’t dwell longer than a minute."},
- {type:"code", cap:"In Python: prove the password without sending it", code:'<span class="k">def</span> matches(guess, cap):\n    key     = pbkdf2_sha1(guess, cap.name, <span class="k">4096</span>)\n    session = mix(key, cap.router_rand, cap.your_rand)\n    <span class="k">return</span> hmac(session, cap.message) == cap.tag\n\n<span class="c"># this runs on your laptop. the router is never contacted.</span>', foot:"Full script: <b>examples/wpa2_demo.py</b> — it builds a handshake and cracks it.",
+ {type:"code", cap:"The math, in three lines", code:'<span class="c"># turn the password into a key, deliberately slow (4096 rounds)</span>\nkey = pbkdf2_sha1(password, network_name, <span class="k">4096</span>)\n\n<span class="c"># mix the key with both random numbers, then tag the message</span>\nsession = mix(key, router_random, your_random)\ntag     = hmac(session, message)   <span class="c"># one-way: can\u2019t reverse</span>', foot:"That’s the whole handshake. The password is in <b>key</b>, and <b>key</b> never leaves your device.",
+  notes:"Walk the three lines slowly. 1) PBKDF2 turns the password into a key, and it’s slow on purpose, that slowness is what makes guessing expensive later. 2) mix brings in both random numbers. 3) hmac makes a one-way tag. You can check a tag, but you can’t run it backwards to get the key. Don’t dwell longer than a minute."},
+ {type:"code", cap:"In Python: prove the password without sending it", code:'<span class="k">def</span> matches(guess, cap):\n    key     = pbkdf2_sha1(guess, cap.name, <span class="k">4096</span>)\n    session = mix(key, cap.router_rand, cap.your_rand)\n    <span class="k">return</span> hmac(session, cap.message) == cap.tag\n\n<span class="c"># this runs on your laptop. the router is never contacted.</span>', foot:"Full script: <b>examples/wpa2_demo.py</b>, it builds a handshake and cracks it.",
   notes:"This is the heart of wpa2_demo.py. The key line: matches() talks to no router. Once you’ve recorded one handshake, every guess is just local arithmetic. Which sets up the attack."},
 
  {type:"principle", text:"So how is it actually broken?", n:"",
   notes:"Transition. “The math is sound. You can’t reverse the tag. So where’s the weakness? It’s not in the math. It’s that you can guess as fast as your own computer allows.”"},
  {type:"code", cap:"First idea: just try passwords at the router", code:'<span class="k">for</span> word <span class="k">in</span> common_passwords:\n    <span class="k">if</span> try_at_router(word):   <span class="c"># each try: a slow round-trip</span>\n        <span class="k">return</span> word          <span class="c"># ...and the router can lock you out</span>', foot:"A 12-character passphrase this way: about 3×10¹⁵ years. <b>This is why nobody does it.</b>",
-  notes:"Run examples/wpa2_online_guess.py live if you can. The point lands on its own: guessing at the router is hopelessly slow and it locks you out. So the attacker changes the game — they stop talking to the router."},
- {type:"pipe", text:"The real attack: record once, guess at home.", steps:["<b>Scan</b> for networks nearby <span>— airodump-ng</span>", "<b>Deauth</b>: knock a device off for a second <span>— it reconnects</span>", "<b>Listen</b> and catch the reconnect handshake <span>— 4 packets</span>", "<b>Now you have the tag</b>, not the password", "<b>Guess offline</b>, millions a second <span>— wpa2_demo.py</span>"],
-  notes:"Walk the five steps. Scan: see the networks. Deauth: send a ‘you’re disconnected’ message so a device drops and reconnects — that reconnect is the handshake. Listen: capture those four packets. Now you hold the tag and the random numbers, but not the password. Then you leave: all the guessing happens offline, on your own machine, as fast as it can go. Real tools: airodump-ng, aireplay-ng, aircrack-ng or hashcat."},
+  notes:"Run examples/wpa2_online_guess.py live if you can. The point lands on its own: guessing at the router is hopelessly slow and it locks you out. So the attacker changes the game, they stop talking to the router."},
+ {type:"pipe", text:"The real attack: record once, guess at home.", steps:["<b>Scan</b> for networks nearby <span>,  airodump-ng</span>", "<b>Deauth</b>: knock a device off for a second <span>,  it reconnects</span>", "<b>Listen</b> and catch the reconnect handshake <span>,  4 packets</span>", "<b>Now you have the tag</b>, not the password", "<b>Guess offline</b>, millions a second <span>,  wpa2_demo.py</span>"],
+  notes:"Walk the five steps. Scan: see the networks. Deauth: send a ‘you’re disconnected’ message so a device drops and reconnects, that reconnect is the handshake. Listen: capture those four packets. Now you hold the tag and the random numbers, but not the password. Then you leave: all the guessing happens offline, on your own machine, as fast as it can go. Real tools: airodump-ng, aireplay-ng, aircrack-ng or hashcat."},
  {type:"gate", text:"Only on a network you own.", sub:"The deauth step disconnects real devices. Doing it to a network you don’t own is illegal in most countries. For this course: make your own hotspot, set the password, and attack that. Nothing else.",
   notes:"Say this one plainly and don’t rush it. Steps 1–3 touch a live network, and that’s the line between learning and a crime. The safe lab: turn your phone into a hotspot, give it a password you choose, connect a laptop, and capture and crack that. Everyone practises on something that is theirs."},
  {type:"principle", text:"Weak password, minutes. Strong one, never.", n:"",
-  notes:"The lesson of the whole story. “Once they have the handshake, the only thing standing between them and your network is your password. A word on a list falls in minutes. A long random passphrase isn’t on any list, so the offline attack runs forever and finds nothing.” Then tease: “But there’s still a flaw here — they got to try at all. WPA3 fixes that. That’s next.”"},
+  notes:"The lesson of the whole story. “Once they have the handshake, the only thing standing between them and your network is your password. A word on a list falls in minutes. A long random passphrase isn’t on any list, so the offline attack runs forever and finds nothing.” Then tease: “But there’s still a flaw here, they got to try at all. WPA3 fixes that. That’s next.”"},
  {type:"principle", text:"WPA3: guess live, or not at all.", n:"", notes:"Story one, last chapter. WPA2's flaw was that one recording let you guess forever, offline. WPA3, rolling out since 2018, closes exactly that."},
- {type:"schema", q:false, text:"Both build the same secret. Neither sends it.", art:svg(at_(130, 120, person("You")) + at_(500, 120, dblarrow) + at_(870, 120, router) + at_(500, 58, `<rect x="-120" y="0" width="240" height="56" rx="10" fill="#ffc83d"/>` + words(0, 40, 30, "commitments")) + at_(500, 250, lock) + at_(500, 352, words(0, 0, 30, "same secret key"))), notes:"Both sides mix the password into a Diffie-Hellman exchange. They swap commitments, numbers that hide a private secret. From those, each computes the very same key. The password never crosses the air, and neither does the key."},
+ {type:"schema", q:false, text:"Both build the same secret. Neither sends it.", art:svg(at_(130, 120, person("You")) + at_(500, 120, dblarrow) + at_(870, 120, router) + at_(500, 58, `<rect x="-120" y="0" width="240" height="56" rx="10" fill="#2463A7"/>` + words(0, 40, 30, "commitments", "#fff")) + at_(500, 250, lock) + at_(500, 352, words(0, 0, 30, "same secret key"))), notes:"Both sides mix the password into a Diffie-Hellman exchange. They swap commitments, numbers that hide a private secret. From those, each computes the very same key. The password never crosses the air, and neither does the key."},
  {type:"code", cap:"The math", code:'PWE = hash(password)        <span class="c"># a point both sides derive</span>\n\n<span class="c"># each sends a commitment that hides a secret number (a, then b)</span>\nK   = PWE^(a \u00b7 b)          <span class="c"># same on both sides</span>', foot:"Like Diffie-Hellman, anchored to the password. A listener sees the commitments, but turning them into <b>K</b> is Diffie-Hellman: hard.", notes:"Three lines. 1) The password becomes a shared starting point, PWE. 2) Each side commits to a private number, a and b, without revealing it. 3) Both end up with K = PWE^(a*b), the same value because a*b = b*a. A listener has the commitments but getting K from them is the Diffie-Hellman problem, so there is nothing to grind offline. Real WPA3 does this on an elliptic curve; the idea is identical."},
  {type:"code", cap:"In Python: both agree, the listener can\u2019t", code:'key_a = shared_key(pwe, rand_a, commit_b)\nkey_b = shared_key(pwe, rand_b, commit_a)\n<span class="k">assert</span> key_a == key_b            <span class="c"># connected</span>\n\noffline_dictionary_attack(transcript, words)  <span class="c"># -> None</span>', foot:"The WPA2 attack, run on a WPA3 capture, confirms <b>nothing</b> \u2014 not even the real password. Full script: <b>examples/wpa3_demo.py</b>"},
- {type:"schema", q:false, text:"Billions a second, offline \u2192 a few a minute, live.", art:svg(at_(40, 50, card("WPA2", "billions / sec", "guess offline, at home", "#14213a", "#ffffff")) + at_(540, 50, card("WPA3", "a few / min", "must ask the router", "#ffc83d", "#14213a")))},
+ {type:"schema", q:false, text:"Billions a second, offline \u2192 a few a minute, live.", art:svg(at_(40, 50, card("WPA2", "billions / sec", "guess offline, at home", "#0E2038", "#ffffff")) + at_(540, 50, card("WPA3", "a few / min", "must ask the router", "#2463A7", "#ffffff")))},
  {type:"principle", text:"That\u2019s wifi: prove the secret, never show it.", n:""}
 ];
 
