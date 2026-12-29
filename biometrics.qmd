@@ -132,11 +132,29 @@ The diagonal is bright because every face matches itself. The only *other* brigh
 
 ### A map of face-space
 
-Those 512 numbers are a point in a 512-dimensional space, which is impossible to picture. But you can flatten it down to a 2-D map that keeps the distances roughly honest. This one uses MDS, which lays the points out so the gaps you see on screen match the real distances between faces as closely as two dimensions allow. Each face becomes a dot, and the blue lines join the two photos of each person:
+Those 512 numbers are a point in a 512-dimensional space, which is impossible to picture. But you can flatten it to a 2-D map that keeps the distances roughly honest. This one uses MDS, which lays the points out so the gaps on screen match the real distances between faces as closely as two dimensions allow. I've pulled out three cases in colour and greyed the rest:
 
-![A 2-D map of face-space. The two photos of each person sit together; everyone else is spread out.](talk/img/bio/bio-facemap.png)
+![A 2-D map of face-space. The two dots of each person sit almost on top of each other; everyone else is spread out.](talk/img/bio/bio-facemap.png)
 
-The pairs sit right on top of each other. In fact, if you ask "who is the single closest face to Obama out of all seventeen others", the answer is *the other photo of Obama*. Same for Biden. Your nearest neighbour in face-space is yourself.
+Two things jump out. First, the coloured pairs. Each one is *two different photographs of one person*, and the two dots land almost on the same spot. Ask "who is the single closest face to Obama out of all sixteen others?" and the answer is *the other photo of Obama*. Same for Biden. Your nearest neighbour in face-space is yourself.
+
+Second, Obama sits off in his own corner, further from the crowd than anyone. That isn't a quirk of the layout. Across the whole set his is the most distinctive face, the one least like everyone else's. Some faces are simply more unusual to the model than others, and his is the standout here.
+
+### Three cases: how close is close?
+
+Those three coloured cases are worth looking at head on, because they stand for three different real situations: the same person twice (Obama, and Biden), and two people who are closely related (the Bushes, father and son).
+
+![Three cases: two photos of Obama, the two Bushes, and two photos of Biden, with the model's similarity for each.](talk/img/bio/bio-cases.png)
+
+Still photos only tell you so much, so here are the same three pairs as a slow cross-fade, each person's two pictures melting into one another:
+
+![Each pair cross-faded. The same-person pairs barely move; the Bushes visibly change face, yet clearly rhyme.](talk/img/bio/bio-fade.gif)
+
+Now read the numbers off:
+
+- **Obama, two photos: 0.81.** Different shots, different years, and the fade is almost seamless. The face barely moves. This is the same-person signal at full strength.
+- **Biden, two photos: 0.73.** The same story: two photographs, one person, scored near the top of the scale.
+- **The Bushes, father and son: 0.33.** Here the fade genuinely changes face, and yet the family is right there in it. Nobody told the model they're related. 0.33 is simply the highest score between any two *different* people in the whole set, far above the ~0 that unrelated strangers score: it is reading inherited structure, bone for bone. But it's less than half of the 0.8 the same person scores, and below the 0.5 where a real match begins. Related, and measurably so. Never mistaken for the same man.
 
 ## Where do I fit?
 
@@ -146,13 +164,7 @@ So where do I land against seventeen famous faces? Here's me against each of the
 
 My closest "lookalike" is Obama, at **0.16**. And 0.16 is nothing. Remember the scale: the same person sits around **0.8**, and a real match needs to be up past **0.5**. My best match scores *a fifth* of what two photos of one person score. The model isn't saying "a little bit like Obama". It's saying, with total confidence, that I am **none of these people**. The gap between "same person" and "most similar stranger" is not a small margin. It's the whole scale.
 
-That's the reassuring half of face recognition: strangers don't accidentally match. Your face really is close to a unique point, and everyone else is miles away.
-
-### The one exception: the Bushes
-
-There's a single place in the whole grid where the dark field lights up at all. The most similar *different-person* pair, out of 136 of them, is **George W. Bush and George H. W. Bush**, at **0.33**. Father and son. On the map they sit side by side.
-
-Nobody told the model they're related. Their faces simply share real structure, and the maths picks it up. It's a lovely result: family resemblance is genuine and measurable. But notice it's still only 0.33, well under the 0.5 where a true match begins, and nowhere near the 0.8 of the same person. Related is not the same as identical, and the model keeps them apart.
+That's the reassuring half of face recognition: strangers don't accidentally match, and even a father and son stay apart. Your face really is close to a unique point, and everyone else is miles away.
 
 ## Finding me in the wild
 
@@ -176,9 +188,9 @@ Now look again at that picture, and at what I had to do to it.
 
 The three people beside me are blurred because they never agreed to this. I didn't ask them, and I didn't need to. Their faces were in a photo on the internet, and that is all it takes. Everything I did to find *myself*, anyone can do to find *them*, from pictures they never chose to hand over. That's the part that should sit uneasily. The same technology that conveniently unlocks your phone lets a stranger pick you out of a crowd in a photo you didn't know was taken.
 
-## Play with it yourself
+## Running it yourself
 
-The whole pipeline is a few lines once the model is loaded. Point it at any faces you like and see what it says.
+The whole pipeline is a few lines once the model is loaded. Point it at any faces you are free to use and see what it says.
 
 Some things worth trying:
 
