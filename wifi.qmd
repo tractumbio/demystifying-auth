@@ -43,7 +43,7 @@ But every one of them, old or new, is asking the same thing:
 
 That's the whole game. Everything below is just better and better ways to answer it.
 
-## Story one: wifi
+## Proving you know the password
 
 I started with wifi because it asks the simplest version of the question.
 
@@ -55,9 +55,9 @@ So here's the real problem wifi has to solve:
 
 > **Prove you know the password, without ever saying it.**
 
-That turns out to be a lovely puzzle, and the answer has two generations: WPA2 and WPA3.
+That turns out to be a lovely puzzle, and the answer has two generations. **WPA2** solves it but leaves a recording behind, one an attacker can grind at offline. **WPA3** solves it and leaves nothing to attack. Here's each in turn.
 
-### How WPA2 works
+## How WPA2 works
 
 For illustration, say my modem is called `Adrian` and its password is `adrian1811`. When my laptop connects, it has to prove it knows that password *without sending it*. Wifi is radio: it spills out into the street, so anything said out loud is public.
 
@@ -86,8 +86,7 @@ The point of the handshake is that the modem reaches the *same* tag entirely on 
 
 Here is how to go from password to hash to number in Python, and the code to verify both sides land on the same number:
 
-::: {.callout-note collapse="true"}
-## From password to number, and checking both sides agree
+::: {.callout-note collapse="true" title="From password to number, and checking both sides agree"}
 
 ```{python}
 #| echo: true
@@ -118,7 +117,7 @@ print("same number?    ", laptop == modem)
 ```
 :::
 
-### Breaking the password
+## Breaking the password
 
 Since nothing in that exchange can be reversed, the only way in is to **guess**, as fast as your computer allows.
 
@@ -344,7 +343,7 @@ Those totals look staggering, and they're also a little misleading. The 16 and 2
 
 That's the question that really matters now. A password can be long and odd and still be worthless if it has ever appeared in any of these, because then it's already on the list, and the offline guess finds it on the first pass rather than the ten-billionth. You can check your own at [Have I Been Pwned](https://haveibeenpwned.com). If it's there, change it.
 
-### WPA3: guess live, or not at all
+## WPA3: guess live, or not at all
 
 WPA2's flaw was that one recording let you guess forever, offline. WPA3 (rolling out since 2018) closes exactly that.
 
@@ -424,6 +423,14 @@ assert K_alice == K_bob  # same key: both equal 5**(a*b), and it never travels
 ```
 :::
 
+## Final thoughts
+
+Strip it all back and wifi was doing one thing: **proving you know a secret without ever showing it.** WPA2 proves it but leaves a recording behind, so a weak password can be ground out offline. WPA3 proves it and leaves nothing to attack.
+
+Two things to take from that. On WPA2 the length of your passphrase is the whole game: a dictionary word falls in minutes, a long random one sits in no list and holds. And where your router offers WPA3, turn it on, because it fixes the thing a strong password can only paper over.
+
+The bigger idea is the one to keep, though, because the next question is harder. Not *do you know a secret*, but *are you actually you?* That's where [your face](biometrics.qmd) comes in, and it's a very different kind of proof.
+
 ## Replicate it yourself
 
 Everything in this walk runs on your own machine: standard library only (Python 3.10+), in memory, against made-up networks. Nothing here touches a real router.
@@ -449,7 +456,7 @@ The first builds a handshake and cracks it offline. The second shows why the att
 
 - **Break your own wifi.** Capture a handshake from a router you own and run it through hashcat, following the steps in *Breaking the password* above. If your passphrase is a dictionary word, it won't hold for long.
 - **If it falls, turn on WPA3.** Switch your router to WPA3 and run the same capture-and-crack again. The offline attack has nothing left to bite on.
-- **Generate random passphrases.** A long random string lives in no wordlist, so there's nothing to look up and nothing to guess. Make a few, try to crack them, and watch a dictionary attack give up. And anything that has ever leaked is already gone, so [check your own](https://haveibeenpwned.com) and stop reusing it.
+- **Generate random passphrases.** A long random string lives in no wordlist, so there's nothing to look up and nothing to guess. Make a few, try to crack them, and watch a dictionary attack give up.
 
 ::: {.callout-warning title="Only on networks that are yours"}
 Capture and crack only your own wifi, or one you have explicit permission to test. The passwords and networks in this walk are made up, and the attacks only ever ran against them.
