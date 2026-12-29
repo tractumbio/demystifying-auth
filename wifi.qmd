@@ -3,6 +3,7 @@ title: "Part one · Wi-Fi: proving you know the password"
 subtitle: "A show-and-tell series about authentication."
 author:
   name: "Dr. Adrian Cioanca"
+  email: adrian@tractumbio.com
   affiliations:
     - name: "Data & AI Consultant · Neuroscientist · Founder"
 date: today

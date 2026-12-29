@@ -3,6 +3,7 @@ title: "How does it actually know it's you?"
 subtitle: "A show-and-tell series about authentication."
 author:
   name: "Dr. Adrian Cioanca"
+  email: adrian@tractumbio.com
   affiliations:
     - name: "Data & AI Consultant · Neuroscientist · Founder"
 date: today

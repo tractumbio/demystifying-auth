@@ -3,6 +3,7 @@ title: "Part two · Your face: are you actually you?"
 subtitle: "A show-and-tell series about authentication."
 author:
   name: "Dr. Adrian Cioanca"
+  email: adrian@tractumbio.com
   affiliations:
     - name: "Data & AI Consultant · Neuroscientist · Founder"
 date: today
