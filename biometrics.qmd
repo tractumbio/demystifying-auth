@@ -132,7 +132,7 @@ The diagonal is bright because every face matches itself. The only *other* brigh
 
 ### A map of face-space
 
-Those 512 numbers are a point in a 512-dimensional space, which is impossible to picture. But you can flatten it down to a 2-D map that keeps the distances roughly honest (the same family of trick as UMAP or t-SNE). Each face becomes a dot, and the blue lines join the two photos of each person:
+Those 512 numbers are a point in a 512-dimensional space, which is impossible to picture. But you can flatten it down to a 2-D map that keeps the distances roughly honest. This one uses MDS, which lays the points out so the gaps you see on screen match the real distances between faces as closely as two dimensions allow. Each face becomes a dot, and the blue lines join the two photos of each person:
 
 ![A 2-D map of face-space. The two photos of each person sit together; everyone else is spread out.](talk/img/bio/bio-facemap.png)
 
